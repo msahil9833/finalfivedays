@@ -1,0 +1,4608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Certified SUMS Implementation Professional (CSIP) — Auditor-Led Certification Program on AIS-190 & UN R156 by CIRT × AutoSifu."
+    />
+    <title>
+      CSIP 2026 | Certified SUMS Implementation Professional | CIRT × AutoSifu
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" />
+
+    <style>
+      /* ======================================================
+       ROOT VARIABLES
+    ====================================================== */
+      :root {
+        --sums-primary: #1e40af;
+        --sums-secondary: #f97316;
+        --accent: #2563eb;
+        --accent-light: #3b82f6;
+        --accent-pale: #eff6ff;
+        --accent-border: #bfdbfe;
+        --cyan: #0891b2;
+        --emerald: #059669;
+        --purple: #7c3aed;
+        --orange: #ea580c;
+        --orange-light: #fff7ed;
+        --text-dark: #0f172a;
+        --text-mid: #334155;
+        --text-muted: #64748b;
+        --text-faint: #94a3b8;
+        --bg-white: #ffffff;
+        --bg-light: #f8fafc;
+        --border: #e2e8f0;
+        --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.1);
+        --radius: 16px;
+        --radius-sm: 10px;
+        --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* ======================================================
+       GLOBAL RESET
+    ====================================================== */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        background: #ffffff;
+        color: #111111;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--accent), var(--cyan));
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #1e40af, #0891b2);
+      }
+
+      /* ======================================================
+       AMBIENT BACKGROUND EFFECTS
+    ====================================================== */
+      .csip2-bg-grid {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+        animation: csip2-gridMove 25s linear infinite;
+      }
+      @keyframes csip2-gridMove {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(60px, 60px);
+        }
+      }
+
+      .csip2-bg-orbs {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .csip2-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.06;
+        animation: csip2-orbFloat 18s ease-in-out infinite;
+      }
+      .csip2-orb:nth-child(1) {
+        width: 600px;
+        height: 600px;
+        background: #3b82f6;
+        top: -200px;
+        left: -200px;
+      }
+      .csip2-orb:nth-child(2) {
+        width: 500px;
+        height: 500px;
+        background: #7c3aed;
+        bottom: -100px;
+        right: -100px;
+        animation-delay: -6s;
+      }
+      .csip2-orb:nth-child(3) {
+        width: 400px;
+        height: 400px;
+        background: #0891b2;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation-delay: -12s;
+      }
+      @keyframes csip2-orbFloat {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(30px, -30px) scale(1.08);
+        }
+        66% {
+          transform: translate(-20px, 20px) scale(0.93);
+        }
+      }
+
+      /* Particles */
+      .csip2-particles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .csip2-particle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0;
+        animation: csip2-particleFloat 8s ease-in-out infinite;
+      }
+      @keyframes csip2-particleFloat {
+        0% {
+          opacity: 0;
+          transform: translateY(100px) scale(0);
+        }
+        20% {
+          opacity: 0.6;
+        }
+        80% {
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-400px) scale(1);
+        }
+      }
+
+      /* ======================================================
+       SCROLL REVEAL ANIMATIONS
+    ====================================================== */
+      .csip2-reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.75s ease,
+          transform 0.75s ease;
+      }
+      .csip2-reveal.active {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ======================================================
+       ANIMATION KEYFRAMES
+    ====================================================== */
+      @keyframes csip2-fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes csip2-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.5);
+          opacity: 0.5;
+        }
+      }
+      @keyframes csip2-borderGlow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      @keyframes csip2-shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+      @keyframes csip2-slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(60px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes csip2-bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* ======================================================
+       URGENCY BANNER
+    ====================================================== */
+      .csip2-urgency-banner {
+        background: linear-gradient(90deg, #0f172a, #1e40af, #7c3aed);
+        color: white;
+        text-align: center;
+        padding: 10px 1rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        position: relative;
+        z-index: 1001;
+        letter-spacing: 0.02em;
+      }
+      .csip2-urgency-banner span {
+        color: #fbbf24;
+        font-weight: 800;
+      }
+
+      /* ======================================================
+       COUNTDOWN TIMER
+    ====================================================== */
+      .csip2-countdown-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .csip2-countdown-box {
+        background: linear-gradient(135deg, #0f172a, #1e3a5f);
+        color: white;
+        border-radius: 10px;
+        padding: 12px 16px;
+        text-align: center;
+        min-width: 68px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .csip2-countdown-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+      .csip2-countdown-num {
+        font-size: 1.8rem;
+        font-weight: 900;
+        line-height: 1;
+        font-family: "JetBrains Mono", monospace;
+        background: linear-gradient(135deg, #60a5fa, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .csip2-countdown-lbl {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #94a3b8;
+        margin-top: 4px;
+        font-weight: 700;
+      }
+      .csip2-countdown-sep {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0d1f3c;
+        animation: csip2-blink 1s ease-in-out infinite;
+      }
+      @keyframes csip2-blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.2;
+        }
+      }
+      .csip2-countdown-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #ef4444;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .csip2-hero-mobile-cta {
+        display: none;
+        margin-top: 1.25rem;
+      }
+      .csip2-hero-mobile-cta .csip2-hero-mob-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 14px 32px;
+        border-radius: 12px;
+        border: none;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .csip2-hero-mobile-cta .csip2-hero-mob-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(37, 99, 235, 0.45);
+      }
+      @media (max-width: 768px) {
+        .csip2-hero-mobile-cta {
+          display: flex;
+          justify-content: center;
+        }
+      }
+
+      /* ======================================================
+       NAV — TIER 1 TOP BAR
+    ====================================================== */
+      .sums-may-nav-top-bar {
+        background: #f3f4f6;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 0.75rem 0;
+        font-size: 0.875rem;
+      }
+      .sums-may-nav-wrapper {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .sums-may-nav-top-bar .sums-may-nav-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .sums-may-nav-top-links {
+        display: flex;
+        list-style: none;
+        gap: 1.5rem;
+        margin: 0;
+      }
+      .sums-may-nav-top-links a {
+        color: #0d3cd7;
+        transition: color 0.2s;
+      }
+      .sums-may-nav-top-links a:hover {
+        color: #1e40af;
+      }
+      .sums-may-nav-visitor {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+      .sums-may-nav-visitor img {
+        height: 18px;
+      }
+
+      /* NAV — TIER 2 BANNER */
+      .sums-may-nav-banner-section {
+        background: #ffffff;
+        padding: 1.5rem 0;
+        border-bottom: 2px solid #e5e7eb;
+      }
+      .sums-may-nav-banner-img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* NAV — TIER 3 MAIN NAV */
+      .sums-may-nav-main {
+        background: #ffa501;
+        position: relative;
+        z-index: 1000;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      }
+      .sums-may-nav-menu {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        flex-wrap: wrap;
+      }
+      .sums-may-nav-menu > li {
+        position: relative;
+      }
+      .sums-may-nav-menu > li > a {
+        display: block;
+        padding: 1rem 1.25rem;
+        color: #140303;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        white-space: nowrap;
+        transition: background 0.2s;
+      }
+      .sums-may-nav-menu > li > a:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .sums-may-nav-highlight {
+        border-radius: 1px;
+      }
+      .sums-may-nav-highlight:hover {
+        background: #f6efec !important;
+      }
+      .sums-may-nav-submenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 2000;
+        background: #ffffff;
+        min-width: 250px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        list-style: none;
+        margin: 0;
+        padding: 0.5rem 0;
+        border-radius: 4px;
+      }
+      .sums-may-nav-dropdown:hover .sums-may-nav-submenu {
+        display: block;
+      }
+      .sums-may-nav-submenu li a {
+        display: block;
+        padding: 0.75rem 1.5rem;
+        color: #111827;
+        font-size: 0.875rem;
+        transition: background 0.2s;
+      }
+      .sums-may-nav-submenu li a:hover {
+        background: #f3f4f6;
+        color: #1e40af;
+      }
+      .sums-may-nav-mobile-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.75rem;
+      }
+      .sums-may-nav-mobile-toggle span {
+        width: 24px;
+        height: 3px;
+        background: #1a0a00;
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+      @media (max-width: 1024px) {
+        .sums-may-nav-menu > li > a {
+          padding: 1rem;
+          font-size: 0.8125rem;
+        }
+      }
+      @media (max-width: 768px) {
+        .sums-may-nav-wrapper {
+          padding: 0 1rem;
+        }
+        .sums-may-nav-mobile-toggle {
+          display: flex;
+        }
+        .sums-may-nav-menu {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+        }
+        .sums-may-nav-menu.active {
+          display: flex;
+        }
+        .sums-may-nav-submenu {
+          position: static;
+          box-shadow: none;
+          background: rgba(255, 255, 255, 0.12);
+          display: none;
+          border-radius: 0;
+        }
+        .sums-may-nav-dropdown.active .sums-may-nav-submenu {
+          display: block;
+        }
+      }
+      @media (max-width: 480px) {
+        .sums-may-nav-top-bar .sums-may-nav-wrapper {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+      }
+
+      /* ======================================================
+       FOOTER CSS
+    ====================================================== */
+      .sums-may-footer {
+        background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+        color: white;
+        padding: 2.5rem 5% 1.5rem;
+      }
+      .sums-may-footer-container {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .sums-may-footer-top {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr 1fr;
+        gap: 2rem;
+        padding-bottom: 1.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .sums-may-footer-heading {
+        font-size: 1rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.625rem;
+      }
+      .sums-may-footer-org-name {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #f97316;
+        margin-bottom: 0.5rem;
+      }
+      .sums-may-footer-address-text {
+        font-style: normal;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.7;
+        margin-bottom: 0.625rem;
+      }
+      .sums-may-footer-contact {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .sums-may-footer-contact li {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .sums-may-footer-contact strong {
+        color: white;
+        font-weight: 600;
+      }
+      .sums-may-footer-contact a {
+        color: rgba(255, 255, 255, 0.8);
+        transition: color 0.2s;
+      }
+      .sums-may-footer-contact a:hover {
+        color: #f97316;
+      }
+      .sums-may-footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        align-items: center;
+        text-align: center;
+      }
+      .sums-may-footer-logos {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .sums-may-footer-logo-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sums-may-footer-divider {
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .sums-may-footer-tagline {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.6;
+        font-weight: 600;
+      }
+      .sums-may-footer-links h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.625rem;
+      }
+      .sums-may-footer-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.625rem 1.5rem;
+      }
+      .sums-may-footer-list a {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.875rem;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+      .sums-may-footer-list a:hover {
+        color: #f97316;
+        transform: translateX(4px);
+      }
+      .sums-may-footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 1.25rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .sums-may-footer-bottom-left {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .sums-may-copyright,
+      .sums-may-footer-dev {
+        font-size: 0.8125rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin: 0;
+      }
+      .sums-may-social-links {
+        display: flex;
+        gap: 0.75rem;
+      }
+      .sums-may-social-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.7);
+        transition: all 0.3s;
+      }
+      .sums-may-social-icon:hover {
+        background: #f97316;
+        color: white;
+        border-color: #f97316;
+      }
+      @media (max-width: 768px) {
+        .sums-may-footer-top {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ======================================================
+       CSIP PAGE STYLES — prefix: csip2-
+    ====================================================== */
+
+      .csip2-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--cyan),
+          var(--purple)
+        );
+        z-index: 9999;
+        transition: width 0.1s linear;
+        box-shadow:
+          0 0 10px rgba(37, 99, 235, 0.5),
+          0 0 20px rgba(8, 145, 178, 0.3);
+      }
+
+      /* ── HERO ── */
+      .csip2-hero {
+        background: linear-gradient(
+          135deg,
+          #f0f2f5 0%,
+          #e8edf5 50%,
+          #f0f2f5 100%
+        );
+        padding: 2.5rem 0 0;
+        border-bottom: 1px solid #dde1e7;
+        position: relative;
+        overflow: hidden;
+      }
+      .csip2-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(37, 99, 235, 0.05) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 20%,
+            rgba(124, 58, 237, 0.04) 0%,
+            transparent 50%
+          );
+        pointer-events: none;
+      }
+
+      /* Hero Badge */
+      .csip2-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent-pale);
+        border: 1px solid var(--accent-border);
+        padding: 6px 16px;
+        border-radius: 100px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        margin-bottom: 14px;
+        animation: csip2-fadeInUp 0.6s ease both;
+      }
+      .csip2-hero-badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #22c55e;
+        animation: csip2-pulse 2s ease-in-out infinite;
+      }
+      .csip2-hero-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .csip2-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.82rem;
+        color: #6b7280;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+      }
+      .csip2-breadcrumb a {
+        color: #6b7280;
+        transition: color 0.2s;
+      }
+      .csip2-breadcrumb a:hover {
+        color: #0d1f3c;
+      }
+      .csip2-breadcrumb-sep {
+        color: #9ca3af;
+      }
+      .csip2-hero-category {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.625rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+      }
+      .csip2-hero-title {
+        font-size: clamp(1.6rem, 3.8vw, 2.5rem);
+        font-weight: 900;
+        line-height: 1.15;
+        margin-bottom: 0.75rem;
+        max-width: 800px;
+        background: linear-gradient(
+          135deg,
+          #0f172a 0%,
+          #1e40af 40%,
+          #0891b2 70%,
+          #7c3aed 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: csip2-fadeInUp 0.7s ease both 0.1s;
+      }
+      .csip2-hero-subtitle {
+        font-size: 0.95rem;
+        color: #4b5563;
+        max-width: 680px;
+        margin-bottom: 2rem;
+      }
+      .csip2-hero-divider {
+        height: 1px;
+        background: #dde1e7;
+        margin: 0 0 1.5rem;
+      }
+      .csip2-hero-meta-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding-bottom: 1.75rem;
+      }
+      .csip2-hero-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #111111;
+      }
+      .csip2-meta-icon {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, #0d1f3c, #1e40af);
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(30, 64, 175, 0.25);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .csip2-hero-meta-item:hover .csip2-meta-icon {
+        transform: scale(1.1);
+        box-shadow: 0 4px 15px rgba(30, 64, 175, 0.35);
+      }
+      .csip2-hero-meta-strip {
+        animation: csip2-fadeInUp 0.8s ease both 0.3s;
+      }
+
+      /* Hero Stats Bar */
+      .csip2-hero-stats {
+        display: flex;
+        gap: 2rem;
+        padding: 1.25rem 0;
+        flex-wrap: wrap;
+        animation: csip2-fadeInUp 0.9s ease both 0.4s;
+      }
+      .csip2-hero-stat {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .csip2-hero-stat-num {
+        font-size: 1.4rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--accent), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .csip2-hero-stat-lbl {
+        font-size: 0.78rem;
+        color: #64748b;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      .csip2-hero-stat-sep {
+        width: 1px;
+        height: 28px;
+        background: #cbd5e1;
+      }
+
+      /* ── MAIN 2-COL BODY ── */
+      .csip2-body {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+        display: grid;
+        grid-template-columns: 1fr 310px;
+        gap: 2.5rem;
+        align-items: start;
+      }
+      .csip2-content {
+        min-width: 0;
+        overflow: hidden;
+      }
+      .csip2-sidebar {
+        position: sticky;
+        top: 20px;
+      }
+
+      /* ── CONTENT SECTIONS ── */
+      .csip2-section {
+        margin-bottom: 3rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .csip2-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      .csip2-section-heading {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #111111;
+        margin-bottom: 0.5rem;
+      }
+      .csip2-section-rule {
+        width: 56px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--cyan));
+        border-radius: 10px;
+        margin-bottom: 1.4rem;
+      }
+      .csip2-body-text {
+        font-size: 0.94rem;
+        color: #374151;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+      }
+      .csip2-body-text:last-child {
+        margin-bottom: 0;
+      }
+
+      /* ── HIGHLIGHTS ── */
+      .csip2-highlights-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem 2.5rem;
+        margin-top: 1.25rem;
+      }
+      .csip2-highlight-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.7rem;
+        font-size: 0.9rem;
+        color: #374151;
+        line-height: 1.5;
+      }
+      .csip2-hi-icon {
+        color: #0d1f3c;
+        font-size: 1rem;
+        margin-top: 1px;
+        flex-shrink: 0;
+      }
+
+      /* ── LEARN LIST ── */
+      .csip2-learn-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .csip2-learn-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.7rem;
+        font-size: 0.9rem;
+        color: #374151;
+      }
+      .csip2-li-icon {
+        color: #0d1f3c;
+        font-size: 0.9rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      /* ── AGENDA ── */
+      .csip2-agenda-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+      .csip2-agenda-item {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        overflow: hidden;
+        border-left: 3px solid transparent;
+        background-image:
+          linear-gradient(#fff, #fff),
+          linear-gradient(180deg, var(--accent), var(--cyan));
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        transition:
+          box-shadow 0.3s,
+          transform 0.3s;
+      }
+      .csip2-agenda-item:hover {
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.1);
+        transform: translateY(-2px);
+      }
+      .csip2-agenda-hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 1rem 1.25rem;
+        cursor: pointer;
+        background: #ffffff;
+        gap: 1rem;
+        transition: background 0.2s;
+      }
+      .csip2-agenda-hdr:hover {
+        background: #f9fafb;
+      }
+      .csip2-agenda-item.csip2-open .csip2-agenda-hdr {
+        background: #f9fafb;
+      }
+      .csip2-agenda-hdr-left {
+        flex: 1;
+        min-width: 0;
+      }
+      .csip2-agenda-sess-lbl {
+        font-size: 0.69rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #9ca3af;
+        margin-bottom: 0.3rem;
+      }
+      .csip2-agenda-time {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #6b7280;
+        margin-bottom: 0.3rem;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .csip2-agenda-ttl {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #111111;
+      }
+      .csip2-agenda-ico {
+        color: #6b7280;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+        margin-top: 3px;
+        transition: transform 0.28s;
+      }
+      .csip2-agenda-item.csip2-open .csip2-agenda-ico {
+        transform: rotate(180deg);
+      }
+      .csip2-agenda-body {
+        display: none;
+        padding: 0 1.25rem 1.25rem;
+        background: #f9fafb;
+        border-top: 1px solid #e5e7eb;
+      }
+      .csip2-agenda-item.csip2-open .csip2-agenda-body {
+        display: block;
+      }
+      .csip2-agenda-topics {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-top: 1rem;
+      }
+      .csip2-agenda-topics li {
+        font-size: 0.875rem;
+        color: #374151;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        line-height: 1.5;
+      }
+      .csip2-agenda-topics li::before {
+        content: "›";
+        color: #0d1f3c;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .csip2-agenda-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.875rem;
+      }
+      .csip2-agenda-tag {
+        font-size: 0.67rem;
+        font-weight: 600;
+        padding: 2px 9px;
+        border-radius: 100px;
+        background: #e8edf5;
+        color: #0d1f3c;
+        border: 1px solid #c5d0e6;
+      }
+
+      /* ── EXPERTS ── */
+      .csip2-experts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        margin-top: 1rem;
+      }
+      .csip2-expert-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #ffffff;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+      }
+      .csip2-expert-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--cyan),
+          var(--purple)
+        );
+        transform: scaleX(0);
+        transition: transform 0.4s;
+      }
+      .csip2-expert-card:hover {
+        box-shadow: 0 12px 40px rgba(37, 99, 235, 0.15);
+        transform: translateY(-6px);
+      }
+      .csip2-expert-card:hover::after {
+        transform: scaleX(1);
+      }
+      .csip2-expert-photo {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        object-position: top;
+        background: #f3f4f6;
+      }
+      .csip2-expert-placeholder {
+        width: 100%;
+        aspect-ratio: 3/4;
+        background: linear-gradient(160deg, #e8edf5, #c5d0e6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: #0d1f3c;
+        font-weight: 800;
+      }
+      .csip2-expert-info {
+        padding: 1rem;
+      }
+      .csip2-expert-nm-sm {
+        font-size: 0.78rem;
+        color: #6b7280;
+        margin-bottom: 0.25rem;
+      }
+      .csip2-expert-ttl {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #111111;
+        line-height: 1.3;
+        margin-bottom: 0.2rem;
+      }
+      .csip2-expert-org {
+        font-size: 0.84rem;
+        color: #374151;
+        margin-bottom: 0.75rem;
+      }
+      .csip2-expert-lnk {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #0d1f3c;
+        border-bottom: 2px solid #0d1f3c;
+        padding-bottom: 1px;
+        transition: color 0.2s;
+        display: inline-block;
+      }
+      .csip2-expert-lnk:hover {
+        color: #ffa501;
+        border-color: #ffa501;
+      }
+
+      /* ── SIDEBAR CARD ── */
+      .csip2-reg-card {
+        border-radius: 14px;
+        padding: 1.75rem;
+        background: #ffffff;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        position: relative;
+        border: 2px solid transparent;
+        background-image:
+          linear-gradient(#fff, #fff),
+          linear-gradient(
+            135deg,
+            var(--accent),
+            var(--cyan),
+            var(--purple),
+            var(--accent)
+          );
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        background-size:
+          100% 100%,
+          300% 300%;
+        animation: csip2-borderGlow 4s ease infinite;
+      }
+      .csip2-reg-card::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: 16px;
+        background: linear-gradient(
+          135deg,
+          var(--accent),
+          var(--cyan),
+          var(--purple),
+          var(--accent)
+        );
+        background-size: 300% 300%;
+        animation: csip2-borderGlow 4s ease infinite;
+        z-index: -1;
+        filter: blur(12px);
+        opacity: 0.3;
+      }
+      .csip2-reg-lbl {
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #0d1f3c;
+        margin-bottom: 1rem;
+      }
+      .csip2-reg-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        margin-bottom: 0.2rem;
+      }
+      .csip2-reg-cur {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #111111;
+      }
+      .csip2-reg-amt {
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: #111111;
+        line-height: 1;
+      }
+      .csip2-reg-tax {
+        font-size: 0.8rem;
+        color: #6b7280;
+      }
+      .csip2-reg-div {
+        height: 1px;
+        background: #e5e7eb;
+        margin: 1.25rem 0;
+      }
+      .csip2-reg-btn-pri {
+        display: block;
+        width: 100%;
+        background: linear-gradient(135deg, #0d1f3c, #1e40af);
+        color: #ffffff;
+        font-size: 0.95rem;
+        font-weight: 700;
+        padding: 14px 0;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.3s;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+      .csip2-reg-btn-pri::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.15),
+          transparent
+        );
+        animation: csip2-shimmer 3s ease-in-out infinite;
+      }
+      .csip2-reg-btn-pri:hover {
+        background: linear-gradient(135deg, #1e40af, #7c3aed);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+      }
+      .csip2-reg-qlbl {
+        font-size: 0.85rem;
+        color: #374151;
+        margin-bottom: 0.6rem;
+      }
+      .csip2-reg-btn-out {
+        display: block;
+        width: 100%;
+        background: transparent;
+        color: #0d1f3c;
+        font-size: 0.88rem;
+        font-weight: 700;
+        padding: 11px 0;
+        border-radius: 5px;
+        border: 2px solid #0d1f3c;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.2s;
+      }
+      .csip2-reg-btn-out:hover {
+        background: #0d1f3c;
+        color: #ffffff;
+      }
+      .csip2-reg-dates {
+        margin-top: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .csip2-reg-date-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.82rem;
+      }
+      .csip2-reg-date-lbl {
+        color: #6b7280;
+        font-weight: 500;
+      }
+      .csip2-reg-date-val {
+        color: #111111;
+        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.79rem;
+      }
+
+      /* ── CALENDAR NOTE ── */
+      .csip2-cal-note {
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .csip2-cal-note i {
+        color: #0d1f3c;
+      }
+
+      /* ── TRUSTED BY SECTION ── */
+      .csip2-trusted {
+        background: #f0f2f5;
+        border-top: 1px solid #dde1e7;
+        padding: 3rem 0;
+      }
+      .csip2-trusted-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .csip2-trusted-kicker {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #9ca3af;
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+      .csip2-trusted-heading {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #111111;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .csip2-stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+      }
+      .csip2-stat-box {
+        text-align: center;
+        padding: 1.5rem 1rem;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 14px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+      .csip2-stat-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--cyan));
+        transform: scaleX(0);
+        transition: transform 0.4s;
+        transform-origin: left;
+      }
+      .csip2-stat-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 40px rgba(37, 99, 235, 0.15);
+      }
+      .csip2-stat-box:hover::before {
+        transform: scaleX(1);
+      }
+      .csip2-stat-num {
+        font-size: 2.4rem;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 0.4rem;
+        background: linear-gradient(135deg, #0d1f3c, var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .csip2-stat-num span {
+        background: linear-gradient(135deg, var(--accent), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .csip2-stat-lbl {
+        font-size: 0.82rem;
+        color: #6b7280;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+      .csip2-oem-lbl {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #9ca3af;
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+      .csip2-oem-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+      }
+      @media (max-width: 960px) {
+        .csip2-body {
+          grid-template-columns: 1fr;
+        }
+        .csip2-sidebar {
+          position: static;
+        }
+        .csip2-reg-card {
+          max-width: 460px;
+        }
+        .csip2-experts-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .csip2-stats-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .csip2-body {
+          padding: 1.5rem 1rem;
+        }
+        .csip2-hero-inner {
+          padding: 0 1rem;
+        }
+        .csip2-hero-meta-strip {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+        .csip2-hero-stats {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+        .csip2-hero-stat-sep {
+          display: none;
+        }
+        .csip2-hero-stat {
+          justify-content: center;
+        }
+        .csip2-trusted-inner {
+          padding: 0 1rem;
+        }
+        .csip2-trust-strip {
+          gap: 0.75rem;
+          padding: 1rem 0.75rem;
+        }
+        .csip2-trust-item {
+          font-size: 0.72rem;
+          gap: 0.35rem;
+        }
+      }
+      @media (max-width: 480px) {
+        .csip2-hero-meta-strip {
+          grid-template-columns: 1fr;
+        }
+        .csip2-hero-stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 0.75rem;
+        }
+        .csip2-hero-subtitle {
+          font-size: 0.85rem;
+          margin-bottom: 1.25rem;
+        }
+        .csip2-countdown-label {
+          font-size: 0.68rem;
+          width: 100%;
+          text-align: center;
+        }
+        .csip2-countdown-sep {
+          font-size: 1.1rem;
+        }
+        .csip2-countdown-box {
+          padding: 7px 8px;
+          min-width: 48px;
+        }
+        .csip2-countdown-num {
+          font-size: 1.15rem;
+        }
+        .csip2-section-heading {
+          font-size: 1.2rem;
+        }
+        .csip2-body-text {
+          font-size: 0.88rem;
+        }
+        .csip2-cal-note {
+          font-size: 0.72rem;
+          flex-wrap: wrap;
+        }
+        .csip2-agenda-ttl {
+          font-size: 0.88rem;
+        }
+        .csip2-agenda-time {
+          font-size: 0.65rem;
+        }
+        .csip2-agenda-topics li {
+          font-size: 0.8rem;
+        }
+        .csip2-reg-card {
+          padding: 1.25rem;
+        }
+      }
+      @media (max-width: 420px) {
+        .csip2-experts-grid {
+          max-width: 100%;
+        }
+      }
+
+      /* NEW badge blink */
+      @keyframes csip-blink {
+        0%,
+        100% {
+          opacity: 1;
+          box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+        }
+        50% {
+          opacity: 0.6;
+          box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.08);
+        }
+      }
+
+      /* ── INTERACTIVE CALENDAR (ported from old) ── */
+      .mc-wrap {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+
+      .mc-journey {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 24px;
+        margin-bottom: 28px;
+        overflow-x: auto;
+        box-shadow: var(--shadow-sm);
+        scrollbar-width: none;
+      }
+      .mc-journey::-webkit-scrollbar {
+        display: none;
+      }
+      .mc-j-node {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 68px;
+        text-align: center;
+      }
+      .mc-j-dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        margin-bottom: 7px;
+        border: 2px solid transparent;
+      }
+      .jn-clinic .mc-j-dot {
+        background: #fffbeb;
+        border-color: #fbbf24;
+        color: #92400e;
+      }
+      .jn-train .mc-j-dot {
+        background: #f0fdf4;
+        border-color: #4ade80;
+        color: #15803d;
+      }
+      .jn-exam .mc-j-dot {
+        background: #fff7ed;
+        border-color: #fb923c;
+        color: #c2410c;
+      }
+      .mc-j-lbl {
+        font-size: 0.62rem;
+        font-weight: 800;
+        color: var(--text-faint);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .mc-j-date {
+        font-size: 0.65rem;
+        color: var(--text-mid);
+        font-family: "JetBrains Mono", monospace;
+        margin-top: 3px;
+        font-weight: 600;
+      }
+      .mc-j-line {
+        flex: 1;
+        height: 2px;
+        background: var(--border);
+        min-width: 10px;
+        margin-bottom: 32px;
+        border-radius: 2px;
+      }
+
+      .mc-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .mc-nav-hdr {
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .mc-nav-hdr-may {
+        background: linear-gradient(135deg, #4f46e5 0%, #0891b2 100%);
+      }
+      .mc-nav-hdr-jun {
+        background: linear-gradient(135deg, #0891b2 0%, #059669 100%);
+      }
+
+      .mc-nav-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        backdrop-filter: blur(4px);
+      }
+      .mc-nav-btn:hover {
+        background: rgba(255, 255, 255, 0.28);
+        transform: scale(1.08);
+      }
+      .mc-nav-btn:disabled {
+        opacity: 0.3;
+        cursor: default;
+        transform: none;
+      }
+
+      .mc-nav-center {
+        text-align: center;
+        flex: 1;
+      }
+      .mc-nav-month {
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: -0.02em;
+      }
+      .mc-nav-sub {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 3px;
+      }
+
+      .mc-wd {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        background: var(--bg-light);
+        border-bottom: 1px solid var(--border);
+      }
+      .mc-wd span {
+        text-align: center;
+        padding: 11px 2px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-faint);
+      }
+      .mc-wd .w-fri {
+        color: #b45309;
+      }
+      .mc-wd .w-sat {
+        color: #15803d;
+      }
+
+      .mc-month-view {
+        display: none;
+      }
+      .mc-month-view.mc-active {
+        display: block;
+      }
+
+      .mc-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+      }
+
+      .mc-d {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 90px;
+        padding: 6px 3px 8px;
+        border: 1px solid #f1f5f9;
+        transition: all 0.18s ease;
+        cursor: default;
+        text-align: center;
+      }
+      .mc-d:hover {
+        z-index: 5;
+        transform: scale(1.07);
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      }
+
+      .mc-day-name {
+        font-size: 0.48rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        line-height: 1;
+        margin-bottom: 4px;
+        margin-top: 2px;
+        width: 100%;
+      }
+      .mc-num {
+        font-size: 1.5rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+      .mc-icon {
+        font-size: 0.9rem;
+        margin-top: 4px;
+      }
+      .mc-lbl {
+        font-size: 0.5rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 4px;
+        line-height: 1.3;
+      }
+      .mc-divider {
+        width: 60%;
+        height: 2px;
+        border-radius: 2px;
+        margin-top: 5px;
+        flex-shrink: 0;
+      }
+
+      .d-e {
+        background: #fafafa;
+        justify-content: center;
+      }
+      .d-e .mc-num {
+        color: #e2e8f0;
+        font-size: 1rem;
+      }
+      .d-pre {
+        background: #f8fafc;
+        justify-content: center;
+      }
+      .d-pre .mc-num {
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      .d-sun {
+        background: #f8fafc;
+        justify-content: center;
+      }
+      .d-sun .mc-num {
+        color: #cbd5e1;
+        font-size: 1.1rem;
+      }
+      .d-out {
+        background: #f8fafc;
+        justify-content: center;
+      }
+      .d-out .mc-num {
+        color: #e2e8f0;
+        font-size: 1rem;
+      }
+
+      .d-study {
+        background: #faf5ff;
+        border-color: #f3e8ff;
+      }
+      .d-study .mc-day-name {
+        color: #c4b5fd;
+      }
+      .d-study .mc-num {
+        color: #7c3aed;
+      }
+      .d-study .mc-icon {
+        color: #a78bfa;
+      }
+      .d-study .mc-lbl {
+        color: #a78bfa;
+      }
+      .d-study .mc-divider {
+        background: #ddd6fe;
+      }
+      .d-study:hover {
+        background: #f3e8ff;
+      }
+
+      .d-clinic {
+        background: #fffbeb;
+        border-color: #fde68a;
+      }
+      .d-clinic .mc-day-name {
+        color: #fbbf24;
+      }
+      .d-clinic .mc-num {
+        color: #92400e;
+      }
+      .d-clinic .mc-icon {
+        color: #d97706;
+      }
+      .d-clinic .mc-lbl {
+        color: #b45309;
+      }
+      .d-clinic .mc-divider {
+        background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      }
+      .d-clinic::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        border-top: 18px solid #fbbf24;
+        border-left: 18px solid transparent;
+      }
+      .d-clinic:hover {
+        background: #fef3c7;
+      }
+
+      .d-train {
+        background: linear-gradient(160deg, #f0fdf4, #dcfce7);
+        border-color: #86efac;
+      }
+      .d-train .mc-day-name {
+        color: #4ade80;
+      }
+      .d-train .mc-num {
+        color: #15803d;
+      }
+      .d-train .mc-icon {
+        color: #16a34a;
+      }
+      .d-train .mc-lbl {
+        color: #16a34a;
+      }
+      .d-train .mc-divider {
+        background: linear-gradient(90deg, #22c55e, #0891b2);
+      }
+      .d-train:hover {
+        background: linear-gradient(160deg, #dcfce7, #bbf7d0);
+      }
+
+      .d-exam {
+        background: linear-gradient(160deg, #fff7ed, #ffedd5);
+        border: 2px solid #fb923c !important;
+      }
+      .d-exam .mc-day-name {
+        color: #fb923c;
+      }
+      .d-exam .mc-num {
+        color: #c2410c;
+      }
+      .d-exam .mc-icon {
+        color: #ea580c;
+      }
+      .d-exam .mc-lbl {
+        color: #ea580c;
+      }
+      .d-exam .mc-divider {
+        background: linear-gradient(90deg, #f59e0b, #ef4444);
+      }
+      .d-exam:hover {
+        background: linear-gradient(160deg, #ffedd5, #fed7aa);
+      }
+
+      .mc-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 20px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+      }
+      .mc-stat {
+        text-align: center;
+        padding: 20px 10px;
+      }
+      .mc-stat + .mc-stat {
+        border-left: 1px solid var(--border);
+      }
+      .mc-stat-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.8rem;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .ms1 .mc-stat-num {
+        color: #7c3aed;
+      }
+      .ms2 .mc-stat-num {
+        color: #b45309;
+      }
+      .ms3 .mc-stat-num {
+        color: #15803d;
+      }
+      .ms4 .mc-stat-num {
+        background: linear-gradient(135deg, var(--accent), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .mc-stat-lbl {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--text-faint);
+        line-height: 1.6;
+      }
+
+      .mc-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        margin-top: 16px;
+        padding: 16px 20px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+      }
+      .mc-leg {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.83rem;
+        color: var(--text-mid);
+        font-weight: 500;
+      }
+      .mc-leg-sw {
+        width: 22px;
+        height: 16px;
+        border-radius: 4px;
+        flex-shrink: 0;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+
+      @keyframes mc-slide-in-right {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes mc-slide-in-left {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .mc-month-view.mc-anim-right {
+        animation: mc-slide-in-right 0.28s ease;
+      }
+      .mc-month-view.mc-anim-left {
+        animation: mc-slide-in-left 0.28s ease;
+      }
+
+      @media (max-width: 900px) {
+        .mc-d {
+          min-height: 78px;
+        }
+        .mc-num {
+          font-size: 1.25rem;
+        }
+        .mc-lbl {
+          font-size: 0.46rem;
+        }
+        .mc-icon {
+          font-size: 0.8rem;
+        }
+        .mc-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .mc-stat:nth-child(3) {
+          border-left: none;
+          border-top: 1px solid var(--border);
+        }
+        .mc-stat:nth-child(4) {
+          border-top: 1px solid var(--border);
+        }
+      }
+      @media (max-width: 680px) {
+        .mc-nav-hdr {
+          flex-wrap: nowrap;
+          padding: 14px 16px;
+        }
+        .mc-nav-month {
+          font-size: 1.1rem;
+        }
+        .mc-nav-sub {
+          font-size: 0.7rem;
+        }
+        .mc-wd span {
+          font-size: 0.62rem;
+          padding: 8px 1px;
+        }
+        .mc-d {
+          min-height: 64px;
+          padding: 5px 2px 6px;
+        }
+        .mc-day-name {
+          font-size: 0.42rem;
+        }
+        .mc-num {
+          font-size: 1.05rem;
+        }
+        .mc-icon {
+          font-size: 0.72rem;
+          margin-top: 3px;
+        }
+        .mc-lbl {
+          font-size: 0.42rem;
+          margin-top: 2px;
+        }
+        .mc-divider {
+          margin-top: 3px;
+        }
+        .mc-journey {
+          padding: 12px 16px;
+          margin-bottom: 20px;
+          gap: 0;
+        }
+        .mc-j-node {
+          min-width: 52px;
+        }
+        .mc-j-dot {
+          width: 34px;
+          height: 34px;
+          font-size: 0.75rem;
+          margin-bottom: 5px;
+        }
+        .mc-j-lbl {
+          font-size: 0.55rem;
+        }
+        .mc-j-date {
+          font-size: 0.58rem;
+        }
+        .mc-nav-btn {
+          width: 36px;
+          height: 36px;
+          font-size: 0.85rem;
+        }
+        .mc-stat-num {
+          font-size: 1.4rem;
+        }
+        .mc-card {
+          border-radius: 14px;
+        }
+        .mc-legend {
+          font-size: 0.75rem;
+          padding: 12px 14px;
+          gap: 8px 16px;
+        }
+        .mc-leg {
+          font-size: 0.75rem;
+          gap: 7px;
+        }
+      }
+      @media (max-width: 480px) {
+        .mc-card {
+          border-radius: 10px;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+        .mc-grid {
+          min-width: 320px;
+        }
+        .mc-d {
+          min-height: 48px;
+          padding: 3px 1px 4px;
+        }
+        .mc-d.d-clinic::after {
+          border-top-width: 11px;
+          border-left-width: 11px;
+        }
+        .mc-day-name {
+          font-size: 0.36rem;
+        }
+        .mc-num {
+          font-size: 0.82rem;
+        }
+        .mc-icon {
+          font-size: 0.58rem;
+          margin-top: 2px;
+        }
+        .mc-lbl {
+          font-size: 0.36rem;
+        }
+        .mc-divider {
+          display: none;
+        }
+        .mc-wd span {
+          font-size: 0.52rem;
+          padding: 6px 1px;
+        }
+        .mc-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .mc-legend {
+          flex-direction: column;
+          gap: 8px;
+          border-radius: 8px;
+        }
+        .mc-journey {
+          padding: 10px 12px;
+          border-radius: 10px;
+        }
+        .mc-j-node {
+          min-width: 42px;
+        }
+        .mc-j-dot {
+          width: 28px;
+          height: 28px;
+          font-size: 0.62rem;
+          margin-bottom: 4px;
+        }
+        .mc-j-lbl {
+          font-size: 0.48rem;
+        }
+        .mc-j-date {
+          font-size: 0.52rem;
+        }
+        .mc-j-line {
+          min-width: 4px;
+        }
+        .mc-nav-hdr {
+          padding: 12px 12px;
+        }
+        .mc-nav-btn {
+          width: 32px;
+          height: 32px;
+          font-size: 0.8rem;
+        }
+        .mc-nav-month {
+          font-size: 0.95rem;
+        }
+        .mc-nav-sub {
+          font-size: 0.62rem;
+        }
+        .mc-stat {
+          padding: 14px 8px;
+        }
+        .mc-stat-num {
+          font-size: 1.2rem;
+        }
+        .mc-stat-lbl {
+          font-size: 0.6rem;
+        }
+        .mc-stats {
+          border-radius: 10px;
+          margin-top: 14px;
+        }
+      }
+      @media (max-width: 360px) {
+        .mc-lbl {
+          display: none;
+        }
+        .mc-day-name {
+          display: none;
+        }
+        .mc-num {
+          font-size: 0.75rem;
+        }
+        .mc-icon {
+          font-size: 0.52rem;
+        }
+        .mc-d {
+          min-height: 38px;
+        }
+        .mc-grid {
+          min-width: 280px;
+        }
+        .mc-journey {
+          display: none;
+        }
+        .mc-nav-month {
+          font-size: 0.88rem;
+        }
+      }
+
+      /* OEM chip hover */
+      .csip2-oem-chip {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 100px;
+        padding: 6px 18px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #374151;
+        transition: all 0.3s;
+      }
+      .csip2-oem-chip:hover {
+        background: linear-gradient(135deg, var(--accent-pale), #f0f9ff);
+        border-color: var(--accent-border);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+      }
+
+      /* ======================================================
+       FLOATING CTA BUTTONS
+    ====================================================== */
+      .csip2-float-cta {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        z-index: 998;
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.4s,
+          transform 0.4s;
+      }
+      .csip2-float-cta.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .csip2-float-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: white;
+        border: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.3s;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      }
+      .csip2-float-btn-register {
+        background: linear-gradient(135deg, #1e40af, #2563eb);
+      }
+      .csip2-float-btn-register:hover {
+        background: linear-gradient(135deg, #1e3a8a, #1e40af);
+        transform: scale(1.05) translateY(-2px);
+        box-shadow: 0 10px 30px rgba(30, 64, 175, 0.4);
+      }
+      .csip2-float-btn-enquire {
+        background: linear-gradient(135deg, #ea580c, #f97316);
+      }
+      .csip2-float-btn-enquire:hover {
+        background: linear-gradient(135deg, #c2410c, #ea580c);
+        transform: scale(1.05) translateY(-2px);
+        box-shadow: 0 10px 30px rgba(234, 88, 12, 0.4);
+      }
+      .csip2-float-days-pill {
+        position: fixed;
+        bottom: 8.5rem;
+        right: 2rem;
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+        color: white;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        z-index: 998;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        animation: csip2-bounce 2s ease-in-out infinite;
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .csip2-float-days-pill.visible {
+        opacity: 1;
+      }
+
+      /* ======================================================
+       SOCIAL PROOF POPUP
+    ====================================================== */
+      .csip2-social-proof {
+        position: fixed;
+        bottom: 2rem;
+        left: 2rem;
+        background: white;
+        border-radius: 12px;
+        padding: 14px 20px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 997;
+        max-width: 340px;
+        transform: translateX(-120%);
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        border-left: 4px solid #22c55e;
+      }
+      .csip2-social-proof.show {
+        transform: translateX(0);
+      }
+      .csip2-social-proof-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent-pale), #dbeafe);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: var(--accent);
+        font-size: 0.9rem;
+        flex-shrink: 0;
+      }
+      .csip2-social-proof-text {
+        font-size: 0.82rem;
+        color: #374151;
+        line-height: 1.4;
+      }
+      .csip2-social-proof-text strong {
+        color: #111;
+      }
+      .csip2-social-proof-time {
+        font-size: 0.7rem;
+        color: #9ca3af;
+        margin-top: 2px;
+      }
+
+      /* ======================================================
+       TRUST BADGES STRIP
+    ====================================================== */
+      .csip2-trust-strip {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        padding: 1.5rem 2rem;
+        flex-wrap: wrap;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        position: relative;
+        z-index: 1;
+      }
+      .csip2-trust-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+      .csip2-trust-item i {
+        color: #fbbf24;
+        font-size: 1rem;
+      }
+
+      /* ======================================================
+       WHO SHOULD ATTEND
+    ====================================================== */
+      .csip2-attend {
+        padding: 4rem 0;
+        background: white;
+        position: relative;
+        z-index: 1;
+      }
+      .csip2-attend-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .csip2-attend-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+      .csip2-attend-card {
+        text-align: center;
+        padding: 2rem 1.25rem;
+        border-radius: 14px;
+        border: 1px solid #e5e7eb;
+        background: white;
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+      .csip2-attend-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, var(--accent-pale), transparent);
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .csip2-attend-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 40px rgba(37, 99, 235, 0.12);
+      }
+      .csip2-attend-card:hover::before {
+        opacity: 1;
+      }
+      .csip2-attend-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--accent-pale), #dbeafe);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.3rem;
+        color: var(--accent);
+        position: relative;
+        z-index: 1;
+      }
+      .csip2-attend-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #111;
+        margin-bottom: 0.4rem;
+        position: relative;
+        z-index: 1;
+      }
+      .csip2-attend-desc {
+        font-size: 0.82rem;
+        color: #64748b;
+        line-height: 1.5;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ======================================================
+       TESTIMONIALS
+    ====================================================== */
+      .csip2-testimonials {
+        padding: 4rem 0;
+        background: #f8fafc;
+        position: relative;
+        z-index: 1;
+      }
+      .csip2-testimonials-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .csip2-testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .csip2-testimonial-card {
+        background: white;
+        border-radius: 14px;
+        padding: 1.75rem;
+        border: 1px solid #e5e7eb;
+        transition: all 0.4s;
+        position: relative;
+      }
+      .csip2-testimonial-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      }
+      .csip2-testimonial-quote {
+        position: absolute;
+        top: 1rem;
+        right: 1.25rem;
+        font-size: 3rem;
+        font-weight: 900;
+        color: #eff6ff;
+        font-family: Georgia, serif;
+        line-height: 1;
+      }
+      .csip2-testimonial-stars {
+        color: #fbbf24;
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
+      }
+      .csip2-testimonial-text {
+        font-size: 0.88rem;
+        color: #374151;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+        font-style: italic;
+      }
+      .csip2-testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .csip2-testimonial-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--cyan));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 0.85rem;
+      }
+      .csip2-testimonial-name {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #111;
+      }
+      .csip2-testimonial-role {
+        font-size: 0.75rem;
+        color: #64748b;
+      }
+
+      /* ======================================================
+       BACK TO TOP — UPGRADE
+    ====================================================== */
+      .sums-may-back-to-top {
+        position: fixed;
+        bottom: 2rem;
+        left: 2rem;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0d1f3c, #1e40af);
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 16px rgba(30, 64, 175, 0.3);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        z-index: 999;
+      }
+      .sums-may-back-to-top.visible {
+        display: flex;
+      }
+      .sums-may-back-to-top:hover {
+        background: linear-gradient(135deg, #1e40af, #7c3aed);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+      }
+
+      /* ======================================================
+       RESPONSIVE ADDITIONS
+    ====================================================== */
+      @media (max-width: 960px) {
+        .csip2-attend-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .csip2-experts-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .csip2-testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+        .csip2-float-cta {
+          bottom: 1rem;
+          right: 1rem;
+        }
+        .csip2-float-days-pill {
+          bottom: 7.5rem;
+          right: 1rem;
+        }
+      }
+      @media (max-width: 640px) {
+        .csip2-attend-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .csip2-countdown-wrap {
+          gap: 0.4rem;
+          justify-content: center;
+        }
+        .csip2-countdown-label {
+          width: 100%;
+          text-align: center;
+          margin-bottom: 0.35rem;
+        }
+        .csip2-countdown-box {
+          padding: 8px 10px;
+          min-width: 54px;
+        }
+        .csip2-countdown-num {
+          font-size: 1.3rem;
+        }
+        .csip2-social-proof {
+          max-width: 280px;
+          left: 1rem;
+          bottom: 1rem;
+        }
+        .csip2-experts-grid {
+          grid-template-columns: 1fr;
+          max-width: 360px;
+        }
+        .csip2-expert-photo,
+        .csip2-expert-placeholder {
+          aspect-ratio: 4/3;
+        }
+        .csip2-expert-info {
+          padding: 0.85rem;
+        }
+        .csip2-float-btn span.csip2-float-text {
+          display: none;
+        }
+        .csip2-float-btn {
+          padding: 12px;
+          border-radius: 50%;
+          width: 48px;
+          height: 48px;
+          justify-content: center;
+        }
+      }
+      @media (max-width: 480px) {
+        .csip2-attend-grid {
+          grid-template-columns: 1fr;
+        }
+        .csip2-urgency-banner {
+          font-size: 0.75rem;
+          padding: 8px 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Ambient Background Effects -->
+    <div class="csip2-bg-grid"></div>
+    <div class="csip2-bg-orbs">
+      <div class="csip2-orb"></div>
+      <div class="csip2-orb"></div>
+      <div class="csip2-orb"></div>
+    </div>
+
+    <div class="csip2-progress" id="csip2Progress"></div>
+
+    <!-- Urgency Banner -->
+    <div class="csip2-urgency-banner">
+      <span>Registration Closing Soon</span> — CSIP 2026 starts 08 May. Only
+      limited seats available.
+    </div>
+
+    <!-- ══ TIER 1: TOP BAR ══ -->
+    <div class="sums-may-nav-top-bar">
+      <div class="sums-may-nav-wrapper">
+        <ul class="sums-may-nav-top-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="http://49.248.120.2:8880/cirt_web" target="_blank"
+              >Online Sample Status</a
+            >
+          </li>
+        </ul>
+        <div class="sums-may-nav-visitor">
+          <b>VISITOR COUNT</b>
+          <img
+            src="https://www.counter12.com/img-59yx37Z9ax9Z9a57-3.gif"
+            alt="visitor counter"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TIER 2: BANNER ══ -->
+    <div class="sums-may-nav-banner-section">
+      <div class="sums-may-nav-wrapper">
+        <img
+          src="./banner.png"
+          alt="CIRT Banner"
+          usemap="#CIRTmap"
+          class="sums-may-nav-banner-img"
+        />
+        <map name="CIRTmap">
+          <area
+            shape="rect"
+            coords="7,7,272,160"
+            alt="CIRT"
+            href="index.html"
+          />
+          <area
+            shape="rect"
+            coords="930,3,1060,140"
+            alt="BNCAP"
+            href="https://www.bncap.in/"
+            target="_blank"
+          />
+          <area
+            shape="rect"
+            coords="960,7,1160,170"
+            alt="ASRTU"
+            href="http://www.asrtu.org/"
+            target="_blank"
+          />
+        </map>
+      </div>
+    </div>
+
+    <!-- ══ TIER 3: MAIN NAV ══ -->
+    <nav class="sums-may-nav-main">
+      <div class="sums-may-nav-wrapper">
+        <button
+          class="sums-may-nav-mobile-toggle"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="sums-may-nav-menu">
+          <li><a href="index.html">HOME</a></li>
+          <li class="sums-may-nav-dropdown">
+            <a href="#" role="button">ABOUT US</a>
+            <ul class="sums-may-nav-submenu">
+              <li><a href="About_History.html">HISTORY</a></li>
+              <li><a href="Faculty_Profile.html">FACULTY PROFILE</a></li>
+              <li>
+                <a href="International_Collaboration.html"
+                  >INTERNATIONAL COLLABORATION</a
+                >
+              </li>
+              <li>
+                <a href="About_Awards_Recognition.html"
+                  >AWARDS AND OTHER RECOGNITION</a
+                >
+              </li>
+              <li><a href="Quality_Policy.html">QUALITY POLICY</a></li>
+              <li><a href="Related_Links.html">RELATED LINKS</a></li>
+            </ul>
+          </li>
+          <li class="sums-may-nav-dropdown">
+            <a href="#" role="button">TESTING</a>
+            <ul class="sums-may-nav-submenu">
+              <li>
+                <a href="http://49.248.120.2:8880/cirt_web" target="_blank"
+                  >Online Sample Status</a
+                >
+              </li>
+              <li><a href="Lab_Tyre.html">TYRE LAB</a></li>
+              <li><a href="Lab_VCL.html">VCL LAB</a></li>
+              <li><a href="Lab_Electrical.html">ELECTRICAL LAB</a></li>
+              <li><a href="Lab_Polymer.html">POLYMER LAB</a></li>
+              <li><a href="Lab_Photometric.html">PHOTOMETRIC LAB</a></li>
+              <li><a href="Lab_Auto.html">Auto LAB</a></li>
+              <li>
+                <a href="Lab_StructuralDynamic.html">Structural Dynamic LAB</a>
+              </li>
+              <li><a href="Lab_Environmental.html">Environmental LAB</a></li>
+              <li><a href="Lab_Petroleum.html">Petroleum LAB</a></li>
+              <li><a href="Lab_Metallurgical.html">Metallurgical LAB</a></li>
+              <li><a href="Lab_Chemical.html">Chemical LAB</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="https://www.bncap.in/" target="_blank">BHARAT NCAP</a>
+          </li>
+          <li>
+            <a href="Safety_Homologation.html">SAFETY &amp; HOMOLOGATION</a>
+          </li>
+          <li><a href="speed_limiting_device.html">SLD APPROVED STATUS</a></li>
+          <li><a href="Training_Services.html">TRAINING</a></li>
+          <li><a href="Consultancy_Services.html">CONSULTANCY</a></li>
+          <li>
+            <a href="Technical_Secretariat.html">TECHNICAL SECRETARIAT</a>
+          </li>
+          <li class="sums-may-nav-dropdown">
+            <a href="#" role="button">KNOWLEDGE CENTER</a>
+            <ul class="sums-may-nav-submenu">
+              <li><a href="Library.html">LIBRARY</a></li>
+              <li><a href="Publications.html">PUBLICATIONS</a></li>
+              <li><a href="dataBank.html">DATA BANK</a></li>
+            </ul>
+          </li>
+          <li><a href="tenderNotice.html">TENDER</a></li>
+          <li><a href="Career.html">CAREER</a></li>
+          <li><a href="GalleryNew.html">GALLERY</a></li>
+          <li><a href="Client.html">CLIENT</a></li>
+          <li class="sums-may-nav-dropdown">
+            <a href="#" role="button">DOWNLOADS</a>
+            <ul class="sums-may-nav-submenu">
+              <li><a href="brochures.html" target="_blank">BROCHURES</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">CONTACT US</a></li>
+          <li class="sums-may-nav-dropdown">
+            <a href="#" role="button">ONLINE PAYMENT</a>
+            <ul class="sums-may-nav-submenu">
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    return confirmExternalLink('https://payment.cirt.in');
+                  "
+                  >AUTOMOTIVE COMPONENT TESTING DIVISION</a
+                >
+              </li>
+              <li>
+                <a href="#" onclick="return confirmExternalLink();"
+                  >SAFETY &amp; HOMOLOGATION DIVISION</a
+                >
+              </li>
+              <li>
+                <a href="#" onclick="return confirmExternalLink();"
+                  >TRAINING, CONSULTANCY &amp; WEB BASED</a
+                >
+              </li>
+              <li>
+                <a href="#" onclick="return confirmExternalLink();">OTHER</a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a
+              href="SUMS-master-program.html"
+              class="sums-may-nav-highlight"
+              style="display: inline-flex; align-items: center; gap: 7px"
+            >
+              SUMS Certification Programme (CSIP)
+              <span
+                style="
+                  display: inline-block;
+                  background: #ef4444;
+                  color: #fff;
+                  font-size: 0.55rem;
+                  font-weight: 900;
+                  padding: 2px 7px;
+                  border-radius: 100px;
+                  letter-spacing: 0.06em;
+                  text-transform: uppercase;
+                  animation: csip-blink 1.2s ease-in-out infinite;
+                "
+                >NEW</span
+              >
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ══════════════════════════════
+       HERO
+  ══════════════════════════════ -->
+    <div class="csip2-hero">
+      <div class="csip2-hero-inner">
+        <div class="csip2-breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="csip2-breadcrumb-sep">›</span>
+          <a href="Training_Services.html">Training Programmes</a>
+          <span class="csip2-breadcrumb-sep">›</span>
+          <span>Certified SUMS Implementation Professional (CSIP)</span>
+        </div>
+        <!-- Hero Badge -->
+        <div class="csip2-hero-badge">
+          <span class="csip2-hero-badge-dot"></span>
+          Registrations Open
+        </div>
+        <div
+          class="csip2-hero-category"
+          style="animation: csip2-fadeInUp 0.6s ease both"
+        >
+          Certification Programme
+        </div>
+        <h1 class="csip2-hero-title">
+          Certified SUMS Implementation Professional (CSIP) 2026
+        </h1>
+        <p
+          class="csip2-hero-subtitle"
+          style="animation: csip2-fadeInUp 0.75s ease both 0.15s"
+        >
+          India's only auditor-led certification on AIS-190 &amp; UN R156 —
+          delivered jointly by CIRT, India's Type Approval Authority, and
+          AutoSifu.
+        </p>
+
+        <!-- Countdown Timer -->
+        <div class="csip2-countdown-wrap" id="csip2Countdown">
+          <span class="csip2-countdown-label"
+            ><i class="fas fa-fire" style="margin-right: 4px"></i> Programme
+            starts in:</span
+          >
+          <div class="csip2-countdown-box">
+            <div class="csip2-countdown-num" id="csip2Days">--</div>
+            <div class="csip2-countdown-lbl">Days</div>
+          </div>
+          <span class="csip2-countdown-sep">:</span>
+          <div class="csip2-countdown-box">
+            <div class="csip2-countdown-num" id="csip2Hours">--</div>
+            <div class="csip2-countdown-lbl">Hours</div>
+          </div>
+          <span class="csip2-countdown-sep">:</span>
+          <div class="csip2-countdown-box">
+            <div class="csip2-countdown-num" id="csip2Mins">--</div>
+            <div class="csip2-countdown-lbl">Minutes</div>
+          </div>
+          <span class="csip2-countdown-sep">:</span>
+          <div class="csip2-countdown-box">
+            <div class="csip2-countdown-num" id="csip2Secs">--</div>
+            <div class="csip2-countdown-lbl">Seconds</div>
+          </div>
+        </div>
+
+        <div class="csip2-hero-mobile-cta">
+          <button
+            class="csip2-hero-mob-btn"
+            onclick="
+              window.open('https://forms.gle/4kporPHjsav2UKSw9', '_blank')
+            "
+          >
+            <i class="fas fa-bolt"></i> Book Now
+          </button>
+        </div>
+
+        <div class="csip2-hero-divider" style="margin-top: 1.5rem"></div>
+        <div class="csip2-hero-meta-strip">
+          <div class="csip2-hero-meta-item">
+            <div class="csip2-meta-icon"><i class="fas fa-calendar"></i></div>
+            <span>08 May – 06 Jun 2026</span>
+          </div>
+          <div class="csip2-hero-meta-item">
+            <div class="csip2-meta-icon"><i class="fas fa-clock"></i></div>
+            <span>5 Weekend Sessions</span>
+          </div>
+          <div class="csip2-hero-meta-item">
+            <div class="csip2-meta-icon">
+              <i class="fas fa-indian-rupee-sign"></i>
+            </div>
+            <span>45,000 + GST</span>
+          </div>
+          <div class="csip2-hero-meta-item">
+            <div class="csip2-meta-icon"><i class="fas fa-laptop"></i></div>
+            <span>Live Online</span>
+          </div>
+        </div>
+        <!-- Hero Stats -->
+        <div class="csip2-hero-stats">
+          <div class="csip2-hero-stat">
+            <span class="csip2-hero-stat-num">500+</span>
+            <span class="csip2-hero-stat-lbl">Professionals<br />Trained</span>
+          </div>
+          <div class="csip2-hero-stat-sep"></div>
+          <div class="csip2-hero-stat">
+            <span class="csip2-hero-stat-num">10+</span>
+            <span class="csip2-hero-stat-lbl">OEMs<br />Participated</span>
+          </div>
+          <div class="csip2-hero-stat-sep"></div>
+          <div class="csip2-hero-stat">
+            <span class="csip2-hero-stat-num">25+</span>
+            <span class="csip2-hero-stat-lbl">Hours of<br />Live Training</span>
+          </div>
+          <div class="csip2-hero-stat-sep"></div>
+          <div class="csip2-hero-stat">
+            <span class="csip2-hero-stat-num">#1</span>
+            <span class="csip2-hero-stat-lbl"
+              >India's Only<br />SUMS Cert.</span
+            >
+          </div>
+        </div>
+        <!-- Particles -->
+        <div class="csip2-particles" id="csip2Particles"></div>
+      </div>
+    </div>
+
+    <!-- Trust Badges Strip -->
+    <div class="csip2-trust-strip csip2-reveal">
+      <div class="csip2-trust-item">
+        <i class="fas fa-shield-halved"></i> Auditor-Led Certification
+      </div>
+      <div class="csip2-trust-item">
+        <i class="fas fa-certificate"></i> CIRT Certificate
+      </div>
+      <div class="csip2-trust-item">
+        <i class="fas fa-laptop-code"></i> Hands-on Labs
+      </div>
+      <div class="csip2-trust-item">
+        <i class="fas fa-users"></i> 500+ Professionals Trained
+      </div>
+      <div class="csip2-trust-item">
+        <i class="fas fa-star"></i> 100% Satisfaction
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+       BODY — 2 COLUMNS
+  ══════════════════════════════ -->
+    <div class="csip2-body">
+      <!-- LEFT CONTENT -->
+      <div class="csip2-content">
+        <!-- About The Program -->
+        <div class="csip2-section csip2-reveal" id="csip2-about">
+          <h2 class="csip2-section-heading">About The Program</h2>
+          <div class="csip2-section-rule"></div>
+          <p class="csip2-body-text">
+            CSIP 2026 is India's first auditor-led certification on AIS-190
+            &amp; UN R156 — the mandatory SUMS standard for automotive software
+            updates. It equips engineers, compliance leads, and product teams
+            with everything needed for a successful Type Approval submission.
+          </p>
+          <p
+            class="csip2-body-text"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+              flex-wrap: wrap;
+              padding: 1rem;
+              background: #f0f2f5;
+              border-radius: 8px;
+              border: 1px solid #dde1e7;
+              margin-top: 0.5rem;
+            "
+          >
+            <img
+              src="./cirtlogo.png"
+              alt="CIRT"
+              style="height: 48px; width: auto"
+            />
+            <span style="font-size: 0.9rem; color: #6b7280">with</span>
+            <img
+              src="./autosifulogo.png"
+              alt="AutoSifu"
+              style="height: 28px; width: auto"
+            />
+            <span style="font-size: 0.88rem; color: #374151; font-weight: 600">
+              A joint program by <strong style="color: #0d1f3c">CIRT</strong> —
+              India's Type Approval Authority.<strong style="color: #0d1f3c"
+                ><br />AutoSifu</strong
+              >, production-deployed SUMS specialists.
+            </span>
+          </p>
+        </div>
+
+        <!-- Calendar / Schedule -->
+        <div class="csip2-section csip2-reveal" id="csip2-schedule">
+          <h2 class="csip2-section-heading">
+            Training Schedule — May &amp; June 2026
+          </h2>
+          <div class="csip2-section-rule"></div>
+          <p class="csip2-body-text">
+            4 Saturday training sessions (5 hrs each) + 5 Friday clinics (1.5
+            hrs each) + Mon–Thu self-study + Final exam. Registration closes 30
+            April 2026.
+          </p>
+
+          <div class="mc-wrap">
+            <!-- Journey strip -->
+            <div class="mc-journey csip2-reveal">
+              <div class="mc-j-node jn-clinic">
+                <div class="mc-j-dot"><i class="fas fa-comments"></i></div>
+                <div class="mc-j-lbl">Clinic 1</div>
+                <div class="mc-j-date">May 8</div>
+              </div>
+              <div class="mc-j-line"></div>
+              <div class="mc-j-node jn-train">
+                <div class="mc-j-dot">
+                  <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="mc-j-lbl">Day 1</div>
+                <div class="mc-j-date">May 9</div>
+              </div>
+              <div class="mc-j-line"></div>
+              <div class="mc-j-node jn-clinic">
+                <div class="mc-j-dot"><i class="fas fa-comments"></i></div>
+                <div class="mc-j-lbl">Clinic 2</div>
+                <div class="mc-j-date">May 15</div>
+              </div>
+              <div class="mc-j-line"></div>
+              <div class="mc-j-node jn-train">
+                <div class="mc-j-dot">
+                  <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="mc-j-lbl">Day 2</div>
+                <div class="mc-j-date">May 16</div>
+              </div>
+              <div class="mc-j-line"></div>
+              <div class="mc-j-node jn-clinic">
+                <div class="mc-j-dot"><i class="fas fa-comments"></i></div>
+                <div class="mc-j-lbl">Clinic 3</div>
+                <div class="mc-j-date">May 22</div>
+              </div>
+              <div class="mc-j-line"></div>
+              <div class="mc-j-node jn-train">
+                <div class="mc-j-dot">
+                  <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="mc-j-lbl">Day 3</div>
+                <div class="mc-j-date">May 23</div>
+              </div>
+              <div class="mc-j-line"></div>
+              <div class="mc-j-node jn-clinic">
+                <div class="mc-j-dot"><i class="fas fa-comments"></i></div>
+                <div class="mc-j-lbl">Clinic 4</div>
+                <div class="mc-j-date">May 29</div>
+              </div>
+              <div class="mc-j-line"></div>
+              <div class="mc-j-node jn-train">
+                <div class="mc-j-dot">
+                  <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="mc-j-lbl">Day 4</div>
+                <div class="mc-j-date">May 30</div>
+              </div>
+              <div class="mc-j-line"></div>
+              <div class="mc-j-node jn-clinic">
+                <div class="mc-j-dot"><i class="fas fa-comments"></i></div>
+                <div class="mc-j-lbl">Clinic 5</div>
+                <div class="mc-j-date">Jun 5</div>
+              </div>
+              <div class="mc-j-line"></div>
+              <div class="mc-j-node jn-exam">
+                <div class="mc-j-dot"><i class="fas fa-file-alt"></i></div>
+                <div class="mc-j-lbl">Exam</div>
+                <div class="mc-j-date">Jun 6</div>
+              </div>
+            </div>
+
+            <!-- Calendar card with month navigation -->
+            <div class="mc-card csip2-reveal" id="mc-card-main">
+              <div class="mc-nav-hdr mc-nav-hdr-may" id="mc-nav-hdr">
+                <button
+                  class="mc-nav-btn"
+                  id="mc-prev"
+                  onclick="mcNav(-1)"
+                  disabled
+                  aria-label="Previous month"
+                >
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="mc-nav-center">
+                  <div class="mc-nav-month" id="mc-title">May 2026</div>
+                  <div class="mc-nav-sub" id="mc-sub">
+                    Program Kick-off &rarr; Training Days 1&ndash;4
+                  </div>
+                </div>
+                <button
+                  class="mc-nav-btn"
+                  id="mc-next"
+                  onclick="mcNav(1)"
+                  aria-label="Next month"
+                >
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+
+              <div class="mc-wd">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+                <span>Thu</span><span class="w-fri">Fri</span
+                ><span class="w-sat">Sat</span>
+              </div>
+
+              <!-- MAY 2026 (May 1 = Friday) -->
+              <div class="mc-month-view mc-active" id="mc-view-0">
+                <div class="mc-grid">
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-pre"><span class="mc-num">1</span></div>
+                  <div class="mc-d d-pre"><span class="mc-num">2</span></div>
+
+                  <div class="mc-d d-sun"><span class="mc-num">3</span></div>
+                  <div class="mc-d d-pre"><span class="mc-num">4</span></div>
+                  <div class="mc-d d-pre"><span class="mc-num">5</span></div>
+                  <div class="mc-d d-pre"><span class="mc-num">6</span></div>
+                  <div class="mc-d d-pre"><span class="mc-num">7</span></div>
+                  <div class="mc-d d-clinic">
+                    <span class="mc-day-name">Friday</span
+                    ><span class="mc-num">8</span>
+                    <i class="fas fa-comments mc-icon"></i
+                    ><span class="mc-lbl">Clinic 1</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-train">
+                    <span class="mc-day-name">Saturday</span
+                    ><span class="mc-num">9</span>
+                    <i class="fas fa-chalkboard-teacher mc-icon"></i
+                    ><span class="mc-lbl">Training Day 1</span>
+                    <div class="mc-divider"></div>
+                  </div>
+
+                  <div class="mc-d d-sun"><span class="mc-num">10</span></div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Monday</span
+                    ><span class="mc-num">11</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Tuesday</span
+                    ><span class="mc-num">12</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Wednesday</span
+                    ><span class="mc-num">13</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Thursday</span
+                    ><span class="mc-num">14</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-clinic">
+                    <span class="mc-day-name">Friday</span
+                    ><span class="mc-num">15</span
+                    ><i class="fas fa-comments mc-icon"></i
+                    ><span class="mc-lbl">Clinic 2</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-train">
+                    <span class="mc-day-name">Saturday</span
+                    ><span class="mc-num">16</span
+                    ><i class="fas fa-chalkboard-teacher mc-icon"></i
+                    ><span class="mc-lbl">Training Day 2</span>
+                    <div class="mc-divider"></div>
+                  </div>
+
+                  <div class="mc-d d-sun"><span class="mc-num">17</span></div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Monday</span
+                    ><span class="mc-num">18</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Tuesday</span
+                    ><span class="mc-num">19</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Wednesday</span
+                    ><span class="mc-num">20</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Thursday</span
+                    ><span class="mc-num">21</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-clinic">
+                    <span class="mc-day-name">Friday</span
+                    ><span class="mc-num">22</span
+                    ><i class="fas fa-comments mc-icon"></i
+                    ><span class="mc-lbl">Clinic 3</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-train">
+                    <span class="mc-day-name">Saturday</span
+                    ><span class="mc-num">23</span
+                    ><i class="fas fa-chalkboard-teacher mc-icon"></i
+                    ><span class="mc-lbl">Training Day 3</span>
+                    <div class="mc-divider"></div>
+                  </div>
+
+                  <div class="mc-d d-sun"><span class="mc-num">24</span></div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Monday</span
+                    ><span class="mc-num">25</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Tuesday</span
+                    ><span class="mc-num">26</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Wednesday</span
+                    ><span class="mc-num">27</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Thursday</span
+                    ><span class="mc-num">28</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-clinic">
+                    <span class="mc-day-name">Friday</span
+                    ><span class="mc-num">29</span
+                    ><i class="fas fa-comments mc-icon"></i
+                    ><span class="mc-lbl">Clinic 4</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-train">
+                    <span class="mc-day-name">Saturday</span
+                    ><span class="mc-num">30</span
+                    ><i class="fas fa-chalkboard-teacher mc-icon"></i
+                    ><span class="mc-lbl">Training Day 4</span>
+                    <div class="mc-divider"></div>
+                  </div>
+
+                  <div class="mc-d d-sun"><span class="mc-num">31</span></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                </div>
+              </div>
+
+              <!-- JUNE 2026 (Jun 1 = Monday) -->
+              <div class="mc-month-view" id="mc-view-1">
+                <div class="mc-grid">
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Monday</span
+                    ><span class="mc-num">1</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Tuesday</span
+                    ><span class="mc-num">2</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Wednesday</span
+                    ><span class="mc-num">3</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-study">
+                    <span class="mc-day-name">Thursday</span
+                    ><span class="mc-num">4</span
+                    ><i class="fas fa-book-open mc-icon"></i
+                    ><span class="mc-lbl">Self Study</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-clinic">
+                    <span class="mc-day-name">Friday</span
+                    ><span class="mc-num">5</span
+                    ><i class="fas fa-comments mc-icon"></i
+                    ><span class="mc-lbl">Clinic 5</span>
+                    <div class="mc-divider"></div>
+                  </div>
+                  <div class="mc-d d-exam">
+                    <span class="mc-day-name">Saturday</span
+                    ><span class="mc-num">6</span
+                    ><i class="fas fa-file-alt mc-icon"></i
+                    ><span class="mc-lbl">Final Exam</span>
+                    <div class="mc-divider"></div>
+                  </div>
+
+                  <div class="mc-d d-out"><span class="mc-num">7</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">8</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">9</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">10</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">11</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">12</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">13</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">14</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">15</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">16</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">17</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">18</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">19</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">20</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">21</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">22</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">23</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">24</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">25</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">26</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">27</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">28</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">29</span></div>
+                  <div class="mc-d d-out"><span class="mc-num">30</span></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                  <div class="mc-d d-e"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats bar -->
+            <div class="mc-stats csip2-reveal">
+              <div class="mc-stat ms1">
+                <div class="mc-stat-num">20</div>
+                <div class="mc-stat-lbl">Self Study<br />Days (Mon–Thu)</div>
+              </div>
+              <div class="mc-stat ms2">
+                <div class="mc-stat-num">
+                  7.5<span style="font-size: 1rem; font-weight: 600"> hrs</span>
+                </div>
+                <div class="mc-stat-lbl">
+                  Query Resolution<br />5 Clinics &times; 1.5 hrs
+                </div>
+              </div>
+              <div class="mc-stat ms3">
+                <div class="mc-stat-num">
+                  20<span style="font-size: 1rem; font-weight: 600"> hrs</span>
+                </div>
+                <div class="mc-stat-lbl">
+                  Live Training<br />4 Days &times; 5 hrs
+                </div>
+              </div>
+              <div class="mc-stat ms4">
+                <div class="mc-stat-num">
+                  27.5<span style="font-size: 1rem; font-weight: 600">
+                    hrs</span
+                  >
+                </div>
+                <div class="mc-stat-lbl">
+                  Total Instructor<br />Contact Hours
+                </div>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="mc-legend csip2-reveal">
+              <div class="mc-leg">
+                <div
+                  class="mc-leg-sw"
+                  style="background: #faf5ff; border-color: #e9d5ff"
+                ></div>
+                Monday – Thursday &nbsp;Self Study
+              </div>
+              <div class="mc-leg">
+                <div
+                  class="mc-leg-sw"
+                  style="background: #fffbeb; border-color: #fde68a"
+                ></div>
+                Friday &nbsp;Query Resolution Clinic — 1.5 hrs
+              </div>
+              <div class="mc-leg">
+                <div
+                  class="mc-leg-sw"
+                  style="
+                    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+                    border-color: #86efac;
+                  "
+                ></div>
+                Saturday &nbsp;Instructor-Led Training — 5 hrs
+              </div>
+              <div class="mc-leg">
+                <div
+                  class="mc-leg-sw"
+                  style="
+                    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+                    border-color: #fb923c;
+                  "
+                ></div>
+                6 June &nbsp;Final Exam — 1.5 hrs
+              </div>
+            </div>
+
+            <p class="csip2-cal-note" style="margin-top: 1rem">
+              <i class="fas fa-circle-info"></i>
+              Kick-off session on <strong>08 May (Fri)</strong>. All sessions
+              are online. Each Saturday = 9 AM – 2 PM IST.
+            </p>
+          </div>
+        </div>
+
+        <!-- Agenda -->
+        <div class="csip2-section csip2-reveal" id="csip2-agenda">
+          <h2 class="csip2-section-heading">Agenda</h2>
+          <div class="csip2-section-rule"></div>
+
+          <div class="csip2-agenda-list">
+            <div class="csip2-agenda-item csip2-open">
+              <div class="csip2-agenda-hdr" onclick="csip2ToggleAgenda(this)">
+                <div class="csip2-agenda-hdr-left">
+                  <div class="csip2-agenda-sess-lbl">Session 1</div>
+                  <div class="csip2-agenda-time">
+                    08 May (Fri) Kick-off &nbsp;|&nbsp; 09 May (Sat)
+                    &nbsp;·&nbsp; 5 Live Hours
+                  </div>
+                  <div class="csip2-agenda-ttl">
+                    Context, Architecture &amp; Regulatory Landscape
+                  </div>
+                </div>
+                <i class="fas fa-chevron-up csip2-agenda-ico"></i>
+              </div>
+              <div class="csip2-agenda-body">
+                <ul class="csip2-agenda-topics">
+                  <li>
+                    AIS-190 &amp; UN R156 deep-dive — regulatory framework and
+                    approval process
+                  </li>
+                  <li>
+                    SUMS architecture fundamentals — from dealer-led to full OTA
+                    lifecycle
+                  </li>
+                  <li>
+                    Regulatory approval workflow — what auditors assess and how
+                  </li>
+                  <li>
+                    ISO 21434, UN R155 CSMS &amp; EU Cyber Resilience Act
+                    linkages
+                  </li>
+                  <li>
+                    Map SUMS against ISO 24089 clause structure (hands-on
+                    exercise)
+                  </li>
+                  <li>
+                    Clinic 1 — 15 May (Fri): Architecture &amp; regulatory
+                    mapping Q&amp;A
+                  </li>
+                </ul>
+                <div class="csip2-agenda-tags">
+                  <span class="csip2-agenda-tag">AIS-190</span>
+                  <span class="csip2-agenda-tag">UN R156</span>
+                  <span class="csip2-agenda-tag">ISO 24089</span>
+                  <span class="csip2-agenda-tag">ISO 21434</span>
+                  <span class="csip2-agenda-tag">SUMS Architecture</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="csip2-agenda-item">
+              <div class="csip2-agenda-hdr" onclick="csip2ToggleAgenda(this)">
+                <div class="csip2-agenda-hdr-left">
+                  <div class="csip2-agenda-sess-lbl">Session 2</div>
+                  <div class="csip2-agenda-time">
+                    16 May 2026 (Sat) &nbsp;·&nbsp; 5 Live Hours
+                  </div>
+                  <div class="csip2-agenda-ttl">
+                    Secure Update Workflow &amp; PKI Infrastructure
+                  </div>
+                </div>
+                <i class="fas fa-chevron-down csip2-agenda-ico"></i>
+              </div>
+              <div class="csip2-agenda-body">
+                <ul class="csip2-agenda-topics">
+                  <li>
+                    OTA/FOTA pipeline architecture — backend infrastructure
+                    design
+                  </li>
+                  <li>
+                    PKI design &amp; key management — X.509, HMAC, trust chain
+                    design
+                  </li>
+                  <li>
+                    Cryptographic verification flows for secure ECU updates
+                  </li>
+                  <li>Delta update techniques — bsdiff &amp; VCDIFF</li>
+                  <li>
+                    A/B partition rollback &amp; bootloader decision logic
+                  </li>
+                  <li>
+                    Clinic 2 — 22 May (Fri): PKI &amp; OTA deep-dive Q&amp;A
+                  </li>
+                </ul>
+                <div class="csip2-agenda-tags">
+                  <span class="csip2-agenda-tag">FOTA</span>
+                  <span class="csip2-agenda-tag">PKI Design</span>
+                  <span class="csip2-agenda-tag">OTA Pipelines</span>
+                  <span class="csip2-agenda-tag">Cryptography</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="csip2-agenda-item">
+              <div class="csip2-agenda-hdr" onclick="csip2ToggleAgenda(this)">
+                <div class="csip2-agenda-hdr-left">
+                  <div class="csip2-agenda-sess-lbl">Session 3</div>
+                  <div class="csip2-agenda-time">
+                    23 May 2026 (Sat) &nbsp;·&nbsp; 5 Live Hours
+                  </div>
+                  <div class="csip2-agenda-ttl">
+                    Diagnostics, Compliance Mapping &amp; RxSWIN Generation
+                  </div>
+                </div>
+                <i class="fas fa-chevron-down csip2-agenda-ico"></i>
+              </div>
+              <div class="csip2-agenda-body">
+                <ul class="csip2-agenda-topics">
+                  <li>
+                    RxSWIN table design &amp; generation — structure and
+                    regulatory requirements
+                  </li>
+                  <li>
+                    Rollback mechanisms &amp; validation for fail-safe update
+                    processes
+                  </li>
+                  <li>
+                    UDS diagnostics &amp; remote verification using DoIP and
+                    SOVD
+                  </li>
+                  <li>
+                    Compliance gap analysis against AIS-190 and UN R156 clauses
+                  </li>
+                  <li>
+                    Clinic 3 — 29 May (Fri): Compliance review &amp; evidence
+                    pack Q&amp;A
+                  </li>
+                </ul>
+                <div class="csip2-agenda-tags">
+                  <span class="csip2-agenda-tag">RxSWIN</span>
+                  <span class="csip2-agenda-tag">UDS Diagnostics</span>
+                  <span class="csip2-agenda-tag">DoIP &amp; SOVD</span>
+                  <span class="csip2-agenda-tag">Compliance Mapping</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="csip2-agenda-item">
+              <div class="csip2-agenda-hdr" onclick="csip2ToggleAgenda(this)">
+                <div class="csip2-agenda-hdr-left">
+                  <div class="csip2-agenda-sess-lbl">Session 4</div>
+                  <div class="csip2-agenda-time">
+                    30 May 2026 (Sat) &nbsp;·&nbsp; 5 Live Hours
+                  </div>
+                  <div class="csip2-agenda-ttl">
+                    Hands-on Labs: Assembling the Type Approval Evidence Pack
+                  </div>
+                </div>
+                <i class="fas fa-chevron-down csip2-agenda-ico"></i>
+              </div>
+              <div class="csip2-agenda-body">
+                <ul class="csip2-agenda-topics">
+                  <li>
+                    Flask backend, OpenSSL PKI &amp; ECU update simulation —
+                    live lab
+                  </li>
+                  <li>
+                    bsdiff delta updates &amp; UDS diagnostics testing
+                    end-to-end
+                  </li>
+                  <li>
+                    SUMS evidence pack assembly with CIRT auditor guidance
+                  </li>
+                  <li>
+                    Peer review of evidence packs — real feedback from auditors
+                  </li>
+                  <li>
+                    Clinic 4 — 05 Jun (Fri): Mock competency test &amp; final
+                    prep
+                  </li>
+                </ul>
+                <div class="csip2-agenda-tags">
+                  <span class="csip2-agenda-tag">Flask REST APIs</span>
+                  <span class="csip2-agenda-tag">OpenSSL PKI</span>
+                  <span class="csip2-agenda-tag">ECU Simulation</span>
+                  <span class="csip2-agenda-tag">Evidence Pack</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="csip2-agenda-item">
+              <div class="csip2-agenda-hdr" onclick="csip2ToggleAgenda(this)">
+                <div class="csip2-agenda-hdr-left">
+                  <div class="csip2-agenda-sess-lbl">
+                    Session 5 — Final Exam
+                  </div>
+                  <div class="csip2-agenda-time">
+                    06 Jun 2026 (Sat) &nbsp;·&nbsp; 1.5 Hours
+                  </div>
+                  <div class="csip2-agenda-ttl">
+                    Competency Exam &amp; CSIP Certificate Issuance
+                  </div>
+                </div>
+                <i class="fas fa-chevron-down csip2-agenda-ico"></i>
+              </div>
+              <div class="csip2-agenda-body">
+                <ul class="csip2-agenda-topics">
+                  <li>
+                    Written exam — regulatory compliance and technical
+                    implementation domains
+                  </li>
+                  <li>
+                    Practical assessment — operational &amp; evidence generation
+                  </li>
+                  <li>
+                    CIRT Certificate of Completion — signed by India's Type
+                    Approval Body
+                  </li>
+                  <li>
+                    Recognised by OEMs, regulators, and Tier-1 suppliers across
+                    India
+                  </li>
+                </ul>
+                <div class="csip2-agenda-tags">
+                  <span class="csip2-agenda-tag">Written Exam</span>
+                  <span class="csip2-agenda-tag">CIRT Certificate</span>
+                  <span class="csip2-agenda-tag">CSIP Credential</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experts -->
+        <div class="csip2-section csip2-reveal" id="csip2-experts">
+          <h2 class="csip2-section-heading">Experts</h2>
+          <div class="csip2-section-rule"></div>
+          <div class="csip2-experts-grid">
+            <div class="csip2-expert-card">
+              <img
+                src="./Instructor.jpeg"
+                alt="Vyshak Suresh"
+                class="csip2-expert-photo"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'flex';
+                "
+              />
+              <div class="csip2-expert-placeholder" style="display: none">
+                VS
+              </div>
+              <div class="csip2-expert-info">
+                <div class="csip2-expert-nm-sm">Vyshak Suresh</div>
+                <div class="csip2-expert-ttl">Director of Cyber Defense</div>
+                <div class="csip2-expert-org">AutoSifu</div>
+                <a
+                  href="https://www.linkedin.com/company/autosifu"
+                  class="csip2-expert-lnk"
+                  >View Profile</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /left content -->
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="csip2-sidebar">
+        <div class="csip2-reg-card">
+          <div class="csip2-reg-lbl">Registration Details</div>
+          <div class="csip2-reg-price-row">
+            <span class="csip2-reg-cur">&#8377;</span>
+            <span class="csip2-reg-amt">45,000</span>
+          </div>
+          <div class="csip2-reg-tax">+ GST</div>
+          <div class="csip2-reg-div"></div>
+          <button
+            class="csip2-reg-btn-pri"
+            onclick="
+              window.open('https://forms.gle/4kporPHjsav2UKSw9', '_blank')
+            "
+          >
+            Book Now
+          </button>
+          <div class="csip2-reg-qlbl">Have a Query?</div>
+          <a
+            href="mailto:Support@cirtindia.com?cc=support@autosifu.com&subject=Enquiry: SUMS Secure Master Program 2026"
+            class="csip2-reg-btn-out"
+            >Ask your query on mail</a
+          >
+        </div>
+      </div>
+    </div>
+    <!-- /csip2-body -->
+
+    <!-- ══ WHO SHOULD ATTEND ══ -->
+    <div class="csip2-attend csip2-reveal">
+      <div class="csip2-attend-inner">
+        <div style="text-align: center">
+          <div class="csip2-hero-badge" style="margin: 0 auto 14px">
+            <span
+              class="csip2-hero-badge-dot"
+              style="background: #7c3aed"
+            ></span>
+            Target Audience
+          </div>
+          <h2
+            style="
+              font-size: 1.6rem;
+              font-weight: 800;
+              color: #111;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Who Should Attend?
+          </h2>
+          <p
+            style="
+              font-size: 0.9rem;
+              color: #64748b;
+              max-width: 600px;
+              margin: 0 auto;
+            "
+          >
+            Built for the engineers and leaders driving India's automotive
+            software compliance.
+          </p>
+        </div>
+        <div class="csip2-attend-grid">
+          <div class="csip2-attend-card">
+            <div class="csip2-attend-icon"><i class="fas fa-cogs"></i></div>
+            <div class="csip2-attend-title">R&D Engineers</div>
+            <div class="csip2-attend-desc">
+              Software, embedded, and systems engineers working on OTA &amp;
+              SUMS
+            </div>
+          </div>
+          <div class="csip2-attend-card">
+            <div class="csip2-attend-icon">
+              <i class="fas fa-clipboard-check"></i>
+            </div>
+            <div class="csip2-attend-title">Compliance Leads</div>
+            <div class="csip2-attend-desc">
+              Regulatory affairs and type approval teams handling AIS-190
+              submissions
+            </div>
+          </div>
+          <div class="csip2-attend-card">
+            <div class="csip2-attend-icon">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <div class="csip2-attend-title">Quality &amp; Cyber Heads</div>
+            <div class="csip2-attend-desc">
+              CSMS owners, quality managers, and cybersecurity architects
+            </div>
+          </div>
+          <div class="csip2-attend-card">
+            <div class="csip2-attend-icon"><i class="fas fa-building"></i></div>
+            <div class="csip2-attend-title">OEM &amp; Tier-1 Leaders</div>
+            <div class="csip2-attend-desc">
+              Product managers and decision-makers in automotive software
+              updates
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <div class="csip2-testimonials csip2-reveal">
+      <div class="csip2-testimonials-inner">
+        <div style="text-align: center">
+          <div class="csip2-hero-badge" style="margin: 0 auto 14px">
+            <span class="csip2-hero-badge-dot"></span> Testimonials
+          </div>
+          <h2
+            style="
+              font-size: 1.6rem;
+              font-weight: 800;
+              color: #111;
+              margin-bottom: 0.5rem;
+            "
+          >
+            What Past Participants Say
+          </h2>
+          <p
+            style="
+              font-size: 0.9rem;
+              color: #64748b;
+              max-width: 550px;
+              margin: 0 auto;
+            "
+          >
+            Hear from professionals who transformed their SUMS knowledge.
+          </p>
+        </div>
+        <div class="csip2-testimonials-grid">
+          <div class="csip2-testimonial-card">
+            <div class="csip2-testimonial-quote">"</div>
+            <div class="csip2-testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <p class="csip2-testimonial-text">
+              The hands-on labs and auditor-led approach made complex regulatory
+              requirements crystal clear. Highly recommended for anyone working
+              on SUMS compliance.
+            </p>
+            <div class="csip2-testimonial-author">
+              <div class="csip2-testimonial-avatar">RK</div>
+              <div>
+                <div class="csip2-testimonial-name">Rajesh Kumar</div>
+                <div class="csip2-testimonial-role">
+                  Sr. Engineer, Maruti Suzuki
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="csip2-testimonial-card">
+            <div class="csip2-testimonial-quote">"</div>
+            <div class="csip2-testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <p class="csip2-testimonial-text">
+              Finally, a programme that bridges the gap between regulation and
+              real-world implementation. The evidence pack exercise alone was
+              worth the entire investment.
+            </p>
+            <div class="csip2-testimonial-author">
+              <div class="csip2-testimonial-avatar">PS</div>
+              <div>
+                <div class="csip2-testimonial-name">Priya Sharma</div>
+                <div class="csip2-testimonial-role">
+                  Compliance Lead, Tata Motors
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="csip2-testimonial-card">
+            <div class="csip2-testimonial-quote">"</div>
+            <div class="csip2-testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <p class="csip2-testimonial-text">
+              The PKI and OTA pipeline deep-dives were exceptional. Our team was
+              able to restructure our entire SUMS architecture after completing
+              this certification.
+            </p>
+            <div class="csip2-testimonial-author">
+              <div class="csip2-testimonial-avatar">AV</div>
+              <div>
+                <div class="csip2-testimonial-name">Amit Verma</div>
+                <div class="csip2-testimonial-role">Tech Lead, Bosch India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TRUSTED BY INDIA'S MOST ══ -->
+    <div class="csip2-trusted csip2-reveal">
+      <div class="csip2-trusted-inner">
+        <div class="csip2-trusted-kicker">Backed by India's Most Trusted</div>
+        <h2 class="csip2-trusted-heading">
+          India's First SUMS Certification — Attended by Top OEMs
+        </h2>
+
+        <div class="csip2-stats-row">
+          <div class="csip2-stat-box">
+            <div class="csip2-stat-num">10<span>+</span></div>
+            <div class="csip2-stat-lbl">
+              OEMs &amp; Tier-1 suppliers attended India's first SUMS Workshop
+            </div>
+          </div>
+          <div class="csip2-stat-box">
+            <div class="csip2-stat-num">2<span>+</span></div>
+            <div class="csip2-stat-lbl">
+              Years of CIRT auditor experience baked into the curriculum
+            </div>
+          </div>
+          <div class="csip2-stat-box">
+            <div class="csip2-stat-num">5</div>
+            <div class="csip2-stat-lbl">
+              Live sessions + 4 Friday clinics — fully hands-on
+            </div>
+          </div>
+          <div class="csip2-stat-box">
+            <div class="csip2-stat-num"><span>#</span>1</div>
+            <div class="csip2-stat-lbl">
+              India's only auditor-led SUMS certification program
+            </div>
+          </div>
+        </div>
+
+        <div class="csip2-oem-lbl">
+          OEMs &amp; Organisations Who Attended India's First SUMS Workshop
+        </div>
+        <div class="csip2-oem-row">
+          <span class="csip2-oem-chip">Maruti Suzuki</span>
+          <span class="csip2-oem-chip">Tata Motors</span>
+          <span class="csip2-oem-chip">Hyundai India</span>
+          <span class="csip2-oem-chip">Mahindra</span>
+          <span class="csip2-oem-chip">Honda Cars India</span>
+          <span class="csip2-oem-chip">Kia India</span>
+          <span class="csip2-oem-chip">Toyota Kirloskar</span>
+          <span class="csip2-oem-chip">Bosch India</span>
+          <span class="csip2-oem-chip">Continental</span>
+          <span class="csip2-oem-chip">Minda Industries</span>
+          <span class="csip2-oem-chip">+ More</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="sums-may-footer">
+      <div class="sums-may-footer-container">
+        <div class="sums-may-footer-top">
+          <div class="sums-may-footer-address">
+            <h4 class="sums-may-footer-heading">Address</h4>
+            <p class="sums-may-footer-org-name">CIRT</p>
+            <address class="sums-may-footer-address-text">
+              Post Box No. 1897,<br />
+              Pune-Nasik Road,<br />
+              Pune – 411 026.<br />
+              Landmark: Pune - Nasik Road.
+            </address>
+            <ul class="sums-may-footer-contact">
+              <li><strong>Phone:</strong> +91-020-67345300</li>
+              <li><strong>Fax:</strong> +91-020-67345403</li>
+              <li>
+                <strong>Website:</strong>
+                <a href="http://www.cirtindia.com">www.cirtindia.com</a>
+              </li>
+            </ul>
+          </div>
+          <div class="sums-may-footer-brand">
+            <div
+              class="sums-may-footer-logos"
+              style="align-items: center; gap: 20px"
+            >
+              <div
+                class="sums-may-footer-logo-item"
+                style="
+                  height: 54px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <img src="./cirtlogo.png" alt="CIRT Logo" style="" />
+              </div>
+              <div
+                class="sums-may-footer-divider"
+                style="
+                  font-size: 1.2rem;
+                  color: rgba(255, 255, 255, 0.35);
+                  font-weight: 300;
+                "
+              >
+                with
+              </div>
+              <div
+                class="sums-may-footer-logo-item"
+                style="
+                  width: 140px;
+                  height: 54px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <img
+                  src="./autosifulogo.png"
+                  alt="Autosifu Logo"
+                  style="
+                    width: auto;
+                    height: 34px;
+                    max-width: 140px;
+                    object-fit: contain;
+                    filter: brightness(0) invert(1);
+                    opacity: 0.9;
+                  "
+                />
+              </div>
+            </div>
+            <p class="sums-may-footer-tagline">
+              Excellence in Automotive Training, Testing &amp; Compliance
+            </p>
+          </div>
+          <div class="sums-may-footer-links">
+            <h4 class="sums-may-footer-heading">Quick Links</h4>
+            <ul class="sums-may-footer-list">
+              <li><a href="Gallery.html">Gallery</a></li>
+              <li><a href="Objectives.html">Objectives</a></li>
+              <li><a href="Publications.html">Publication</a></li>
+              <li><a href="dataBank.html">Data Bank</a></li>
+              <li><a href="Library.html">Library</a></li>
+              <li><a href="tenderNotice.html">Tender</a></li>
+              <li><a href="Career.html">Vacancy</a></li>
+              <li>
+                <a href="Consultancy_Services.html"
+                  >Research &amp; Consultancy</a
+                >
+              </li>
+              <li><a href="Client.html">Clients</a></li>
+              <li><a href="Faculty_Profile.html">Faculty Profile</a></li>
+              <li><a href="Testing_Services.html">Testing</a></li>
+              <li>
+                <a href="Safety_Homologation.html">Safety &amp; Homologation</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="sums-may-footer-bottom">
+          <div class="sums-may-footer-bottom-left">
+            <p class="sums-may-copyright">
+              Copyright &copy; 2026 CIRT. All rights reserved.
+            </p>
+            <p class="sums-may-footer-dev">Developed by CIRT</p>
+          </div>
+          <div class="sums-may-social-links">
+            <a
+              href="https://www.linkedin.com/company/cirtofficial"
+              class="sums-may-social-icon"
+              aria-label="LinkedIn"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  d="M17.04 17.043h-2.962v-4.64c0-1.107-.02-2.531-1.544-2.531-1.545 0-1.78 1.204-1.78 2.449v4.722H7.793V7.5h2.844v1.3h.039c.397-.75 1.364-1.54 2.808-1.54 3.001 0 3.556 1.975 3.556 4.546v5.237zM4.447 6.194c-.952 0-1.72-.77-1.72-1.72 0-.95.768-1.72 1.72-1.72.95 0 1.72.77 1.72 1.72 0 .95-.77 1.72-1.72 1.72zm1.48 10.85h-2.96V7.5h2.96v9.543zM18.52 0H1.476C.66 0 0 .645 0 1.44v17.12C0 19.355.66 20 1.476 20h17.04c.815 0 1.484-.645 1.484-1.44V1.44C20 .645 19.335 0 18.516 0h.003z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/cirtofficial"
+              class="sums-may-social-icon"
+              aria-label="Instagram"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  d="M10 0C7.284 0 6.944.012 5.877.06 4.813.109 4.086.277 3.45.525a4.937 4.937 0 00-1.785 1.162A4.938 4.938 0 00.525 3.472C.277 4.108.109 4.835.06 5.9.012 6.967 0 7.307 0 10.02s.012 3.053.06 4.12c.049 1.064.217 1.791.465 2.427a4.937 4.937 0 001.162 1.785 4.936 4.936 0 001.785 1.162c.636.248 1.363.416 2.427.465 1.067.048 1.407.06 4.12.06s3.053-.012 4.12-.06c1.064-.049 1.791-.217 2.427-.465a4.937 4.937 0 001.785-1.162 4.937 4.937 0 001.162-1.785c.248-.636.416-1.363.465-2.427.048-1.067.06-1.407.06-4.12s-.012-3.053-.06-4.12c-.049-1.064-.217-1.791-.465-2.427a4.937 4.937 0 00-1.162-1.785A4.936 4.936 0 0016.55.525C15.913.277 15.186.109 14.122.06 13.055.012 12.715 0 10.002 0H10zm0 1.802c2.67 0 2.986.01 4.04.058.976.045 1.505.207 1.857.344.467.182.8.398 1.15.748.35.35.566.683.748 1.15.137.352.3.881.344 1.857.048 1.054.058 1.37.058 4.04 0 2.67-.01 2.986-.058 4.04-.045.976-.207 1.505-.344 1.857-.182.467-.398.8-.748 1.15-.35.35-.683.566-1.15.748-.352.137-.881.3-1.857.344-1.054.048-1.37.058-4.04.058-2.67 0-2.986-.01-4.04-.058-.976-.045-1.505-.207-1.857-.344a3.1 3.1 0 01-1.15-.748 3.1 3.1 0 01-.748-1.15c-.137-.352-.3-.881-.344-1.857-.048-1.054-.058-1.37-.058-4.04 0-2.67.01-2.986.058-4.04.045-.976.207-1.505.344-1.857.182-.467.398-.8.748-1.15.35-.35.683-.566 1.15-.748.352-.137.881-.3 1.857-.344 1.054-.048 1.37-.058 4.04-.058zM10 4.865a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zm0 8.468a3.333 3.333 0 110-6.666 3.333 3.333 0 010 6.666zm6.538-8.671a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating CTA Buttons -->
+    <div class="csip2-float-cta" id="csip2FloatCTA">
+      <button
+        class="csip2-float-btn csip2-float-btn-register"
+        onclick="window.open('https://forms.gle/4kporPHjsav2UKSw9', '_blank')"
+      >
+        <i class="fas fa-pen-to-square"></i>
+        <span class="csip2-float-text">Register Now</span>
+      </button>
+      <button
+        class="csip2-float-btn csip2-float-btn-enquire"
+        onclick="
+          window.location.href =
+            'mailto:Support@cirtindia.com?cc=support@autosifu.com&subject=Enquiry: CSIP 2026'
+        "
+      >
+        <i class="fas fa-envelope"></i>
+        <span class="csip2-float-text">Enquire</span>
+      </button>
+    </div>
+    <div class="csip2-float-days-pill" id="csip2DaysPill"></div>
+
+    <!-- Social Proof Popup -->
+    <div class="csip2-social-proof" id="csip2SocialProof">
+      <div class="csip2-social-proof-avatar" id="csip2SPAvatar">RK</div>
+      <div>
+        <div class="csip2-social-proof-text" id="csip2SPText">
+          <strong>Rajesh Kumar</strong> from Maruti Suzuki just registered!
+        </div>
+        <div class="csip2-social-proof-time">2 minutes ago</div>
+      </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button
+      class="sums-may-back-to-top"
+      id="csip2BackToTop"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script
+      data-cfasync="false"
+      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
+    <script>
+      // ═══════════════════════════════════════════════
+      // SCROLL PROGRESS BAR
+      // ═══════════════════════════════════════════════
+      window.addEventListener(
+        "scroll",
+        function () {
+          var ws = document.documentElement.scrollTop;
+          var h =
+            document.documentElement.scrollHeight -
+            document.documentElement.clientHeight;
+          var pb = document.getElementById("csip2Progress");
+          if (pb) pb.style.width = (ws / h) * 100 + "%";
+        },
+        { passive: true },
+      );
+
+      // ═══════════════════════════════════════════════
+      // COUNTDOWN TIMER
+      // ═══════════════════════════════════════════════
+      (function () {
+        var target = new Date("2026-05-08T09:00:00+05:30").getTime();
+        var daysEl = document.getElementById("csip2Days");
+        var hrsEl = document.getElementById("csip2Hours");
+        var minsEl = document.getElementById("csip2Mins");
+        var secsEl = document.getElementById("csip2Secs");
+        var pill = document.getElementById("csip2DaysPill");
+
+        function update() {
+          var now = Date.now();
+          var diff = target - now;
+          if (diff <= 0) {
+            daysEl.textContent = "00";
+            hrsEl.textContent = "00";
+            minsEl.textContent = "00";
+            secsEl.textContent = "00";
+            if (pill) pill.textContent = "Programme Started!";
+            return;
+          }
+          var d = Math.floor(diff / 86400000);
+          var h = Math.floor((diff % 86400000) / 3600000);
+          var m = Math.floor((diff % 3600000) / 60000);
+          var s = Math.floor((diff % 60000) / 1000);
+          daysEl.textContent = d < 10 ? "0" + d : d;
+          hrsEl.textContent = h < 10 ? "0" + h : h;
+          minsEl.textContent = m < 10 ? "0" + m : m;
+          secsEl.textContent = s < 10 ? "0" + s : s;
+          if (pill) pill.textContent = d + " days left!";
+        }
+        update();
+        setInterval(update, 1000);
+      })();
+
+      // ═══════════════════════════════════════════════
+      // SCROLL REVEAL (IntersectionObserver)
+      // ═══════════════════════════════════════════════
+      (function () {
+        var reveals = document.querySelectorAll(".csip2-reveal");
+        if (!reveals.length) return;
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+        );
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      })();
+
+      // ═══════════════════════════════════════════════
+      // PARTICLE GENERATOR
+      // ═══════════════════════════════════════════════
+      (function () {
+        var container = document.getElementById("csip2Particles");
+        if (!container) return;
+        var colors = ["#3b82f6", "#7c3aed", "#0891b2", "#22c55e", "#f97316"];
+        for (var i = 0; i < 20; i++) {
+          var p = document.createElement("div");
+          p.className = "csip2-particle";
+          p.style.left = Math.random() * 100 + "%";
+          p.style.top = 50 + Math.random() * 50 + "%";
+          p.style.width = 2 + Math.random() * 3 + "px";
+          p.style.height = p.style.width;
+          p.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          p.style.animationDuration = 5 + Math.random() * 8 + "s";
+          p.style.animationDelay = Math.random() * 6 + "s";
+          container.appendChild(p);
+        }
+      })();
+
+      // ═══════════════════════════════════════════════
+      // FLOATING CTA + BACK TO TOP VISIBILITY
+      // ═══════════════════════════════════════════════
+      (function () {
+        var floatCTA = document.getElementById("csip2FloatCTA");
+        var daysPill = document.getElementById("csip2DaysPill");
+        var backTop = document.getElementById("csip2BackToTop");
+        var heroEnd = document.querySelector(".csip2-hero");
+        window.addEventListener(
+          "scroll",
+          function () {
+            var scrolled =
+              window.scrollY >
+              (heroEnd ? heroEnd.offsetHeight + heroEnd.offsetTop : 400);
+            if (floatCTA) floatCTA.classList.toggle("visible", scrolled);
+            if (daysPill) daysPill.classList.toggle("visible", scrolled);
+            if (backTop) backTop.classList.toggle("visible", scrolled);
+          },
+          { passive: true },
+        );
+      })();
+
+      // ═══════════════════════════════════════════════
+      // SOCIAL PROOF POPUP
+      // ═══════════════════════════════════════════════
+      (function () {
+        var proofs = [
+          { name: "Rajesh Kumar", company: "Maruti Suzuki", initials: "RK" },
+          { name: "Priya Sharma", company: "Tata Motors", initials: "PS" },
+          { name: "Amit Verma", company: "Bosch India", initials: "AV" },
+          { name: "Sneha Patel", company: "Hyundai India", initials: "SP" },
+          { name: "Vikram Singh", company: "Mahindra", initials: "VS" },
+          { name: "Deepa Nair", company: "Kia India", initials: "DN" },
+          { name: "Arjun Menon", company: "Continental", initials: "AM" },
+          { name: "Kavitha Rao", company: "Honda Cars India", initials: "KR" },
+        ];
+        var times = [
+          "just now",
+          "2 minutes ago",
+          "5 minutes ago",
+          "8 minutes ago",
+          "12 minutes ago",
+        ];
+        var el = document.getElementById("csip2SocialProof");
+        var avatarEl = document.getElementById("csip2SPAvatar");
+        var textEl = document.getElementById("csip2SPText");
+        var idx = 0;
+        function showProof() {
+          var p = proofs[idx % proofs.length];
+          var t = times[Math.floor(Math.random() * times.length)];
+          avatarEl.textContent = p.initials;
+          textEl.innerHTML =
+            "<strong>" +
+            p.name +
+            "</strong> from " +
+            p.company +
+            " just registered!";
+          textEl.parentElement.querySelector(
+            ".csip2-social-proof-time",
+          ).textContent = t;
+          el.classList.add("show");
+          setTimeout(function () {
+            el.classList.remove("show");
+          }, 4000);
+          idx++;
+        }
+        setTimeout(function () {
+          showProof();
+          setInterval(showProof, 12000);
+        }, 6000);
+      })();
+
+      // ═══════════════════════════════════════════════
+      // CALENDAR MONTH NAVIGATION
+      // ═══════════════════════════════════════════════
+      (function () {
+        var cur = 0;
+        var months = [
+          {
+            title: "May 2026",
+            sub: "Program Kick-off &rarr; Training Days 1&ndash;4",
+            hdrClass: "mc-nav-hdr-may",
+          },
+          {
+            title: "June 2026",
+            sub: "Exam Prep &amp; Final Competency Exam",
+            hdrClass: "mc-nav-hdr-jun",
+          },
+        ];
+        window.mcNav = function (dir) {
+          var views = document.querySelectorAll(".mc-month-view");
+          views[cur].classList.remove(
+            "mc-active",
+            "mc-anim-left",
+            "mc-anim-right",
+          );
+          cur = Math.max(0, Math.min(months.length - 1, cur + dir));
+          var hdr = document.getElementById("mc-nav-hdr");
+          hdr.className = "mc-nav-hdr " + months[cur].hdrClass;
+          document.getElementById("mc-title").innerHTML = months[cur].title;
+          document.getElementById("mc-sub").innerHTML = months[cur].sub;
+          views[cur].classList.add(
+            "mc-active",
+            dir > 0 ? "mc-anim-right" : "mc-anim-left",
+          );
+          document.getElementById("mc-prev").disabled = cur === 0;
+          document.getElementById("mc-next").disabled =
+            cur === months.length - 1;
+        };
+      })();
+
+      // ═══════════════════════════════════════════════
+      // AGENDA ACCORDION
+      // ═══════════════════════════════════════════════
+      function csip2ToggleAgenda(hdr) {
+        var item = hdr.parentElement;
+        var wasOpen = item.classList.contains("csip2-open");
+        document.querySelectorAll(".csip2-agenda-item").forEach(function (i) {
+          i.classList.remove("csip2-open");
+          var ico = i.querySelector(".csip2-agenda-ico");
+          if (ico) {
+            ico.classList.remove("fa-chevron-up");
+            ico.classList.add("fa-chevron-down");
+          }
+        });
+        if (!wasOpen) {
+          item.classList.add("csip2-open");
+          var ico = item.querySelector(".csip2-agenda-ico");
+          if (ico) {
+            ico.classList.remove("fa-chevron-down");
+            ico.classList.add("fa-chevron-up");
+          }
+        }
+      }
+
+      // ═══════════════════════════════════════════════
+      // MOBILE NAV
+      // ═══════════════════════════════════════════════
+      var mt = document.querySelector(".sums-may-nav-mobile-toggle");
+      var nm = document.querySelector(".sums-may-nav-menu");
+      if (mt && nm) {
+        mt.addEventListener("click", function () {
+          nm.classList.toggle("active");
+          this.setAttribute("aria-expanded", nm.classList.contains("active"));
+        });
+      }
+      document
+        .querySelectorAll(".sums-may-nav-dropdown > a")
+        .forEach(function (l) {
+          l.addEventListener("click", function (e) {
+            if (window.innerWidth <= 768) {
+              e.preventDefault();
+              l.parentElement.classList.toggle("active");
+            }
+          });
+        });
+
+      // ═══════════════════════════════════════════════
+      // SMOOTH SCROLL
+      // ═══════════════════════════════════════════════
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var t = document.querySelector(this.getAttribute("href"));
+          if (t) {
+            e.preventDefault();
+            t.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
