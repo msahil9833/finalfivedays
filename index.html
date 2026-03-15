@@ -68,7 +68,7 @@
       }
       body {
         font-family:
-          "Inter",
+          'Inter',
           -apple-system,
           sans-serif;
         background: #ffffff;
@@ -336,7 +336,7 @@
         font-size: 1.8rem;
         font-weight: 900;
         line-height: 1;
-        font-family: "JetBrains Mono", monospace;
+        font-family: 'JetBrains Mono', monospace;
         background: linear-gradient(135deg, #60a5fa, #a78bfa);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -772,7 +772,7 @@
         overflow: hidden;
       }
       .csip2-hero::before {
-        content: "";
+        content: '';
         position: absolute;
         top: 0;
         left: 0;
@@ -935,7 +935,7 @@
         background: linear-gradient(135deg, var(--accent), var(--cyan));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        font-family: "JetBrains Mono", monospace;
+        font-family: 'JetBrains Mono', monospace;
       }
       .csip2-hero-stat-lbl {
         font-size: 0.78rem;
@@ -966,6 +966,8 @@
       .csip2-sidebar {
         position: sticky;
         top: 20px;
+        margin-top: -555px;
+        z-index: 1;
       }
 
       /* ── CONTENT SECTIONS ── */
@@ -1104,7 +1106,7 @@
         font-weight: 600;
         color: #6b7280;
         margin-bottom: 0.3rem;
-        font-family: "JetBrains Mono", monospace;
+        font-family: 'JetBrains Mono', monospace;
       }
       .csip2-agenda-ttl {
         font-size: 0.95rem;
@@ -1146,7 +1148,7 @@
         line-height: 1.5;
       }
       .csip2-agenda-topics li::before {
-        content: "›";
+        content: '›';
         color: #0d1f3c;
         font-weight: 700;
         flex-shrink: 0;
@@ -1183,7 +1185,7 @@
         position: relative;
       }
       .csip2-expert-card::after {
-        content: "";
+        content: '';
         position: absolute;
         bottom: 0;
         left: 0;
@@ -1282,7 +1284,7 @@
         animation: csip2-borderGlow 4s ease infinite;
       }
       .csip2-reg-card::before {
-        content: "";
+        content: '';
         position: absolute;
         inset: -2px;
         border-radius: 16px;
@@ -1352,7 +1354,7 @@
         overflow: hidden;
       }
       .csip2-reg-btn-pri::after {
-        content: "";
+        content: '';
         position: absolute;
         top: -50%;
         left: -50%;
@@ -1413,7 +1415,7 @@
       .csip2-reg-date-val {
         color: #111111;
         font-weight: 700;
-        font-family: "JetBrains Mono", monospace;
+        font-family: 'JetBrains Mono', monospace;
         font-size: 0.79rem;
       }
 
@@ -1475,7 +1477,7 @@
         overflow: hidden;
       }
       .csip2-stat-box::before {
-        content: "";
+        content: '';
         position: absolute;
         top: 0;
         left: 0;
@@ -1535,6 +1537,7 @@
         }
         .csip2-sidebar {
           position: static;
+          margin-top: 0;
         }
         .csip2-reg-card {
           max-width: 460px;
@@ -1575,6 +1578,8 @@
         .csip2-trust-strip {
           gap: 0.75rem;
           padding: 1rem 0.75rem;
+          position: relative; 
+          z-index: 1;
         }
         .csip2-trust-item {
           font-size: 0.72rem;
@@ -1714,7 +1719,7 @@
       .mc-j-date {
         font-size: 0.65rem;
         color: var(--text-mid);
-        font-family: "JetBrains Mono", monospace;
+        font-family: 'JetBrains Mono', monospace;
         margin-top: 3px;
         font-weight: 600;
       }
@@ -1957,7 +1962,7 @@
         background: linear-gradient(90deg, #fbbf24, #f59e0b);
       }
       .d-clinic::after {
-        content: "";
+        content: '';
         position: absolute;
         top: 0;
         right: 0;
@@ -2032,7 +2037,7 @@
         border-left: 1px solid var(--border);
       }
       .mc-stat-num {
-        font-family: "JetBrains Mono", monospace;
+        font-family: 'JetBrains Mono', monospace;
         font-size: 1.8rem;
         font-weight: 900;
         line-height: 1;
@@ -2537,7 +2542,7 @@
         overflow: hidden;
       }
       .csip2-attend-card::before {
-        content: "";
+        content: '';
         position: absolute;
         inset: 0;
         background: linear-gradient(135deg, var(--accent-pale), transparent);
@@ -3008,7 +3013,7 @@
           class="csip2-hero-category"
           style="animation: csip2-fadeInUp 0.6s ease both"
         >
-          Certification Programme
+          Master Certification Programme
         </div>
         <h1 class="csip2-hero-title">
           Certified SUMS Implementation Professional (CSIP) 2026
@@ -3171,10 +3176,11 @@
               style="height: 28px; width: auto"
             />
             <span style="font-size: 0.88rem; color: #374151; font-weight: 600">
-              A joint program by <strong style="color: #0d1f3c">CIRT</strong> —
-              India's Type Approval Authority.<strong style="color: #0d1f3c"
-                ><br />AutoSifu</strong
-              >, production-deployed SUMS specialists.
+              A joint initiative by
+              <strong style="color: #0d1f3c">CIRT</strong> — India’s Type
+              Approval Authority, and
+              <strong style="color: #0d1f3c">AutoSifu</strong>, specialists in
+              production-deployed SUMS solutions.
             </span>
           </p>
         </div>
@@ -3881,11 +3887,11 @@
                 <div class="csip2-expert-nm-sm">Vyshak Suresh</div>
                 <div class="csip2-expert-ttl">Director of Cyber Defense</div>
                 <div class="csip2-expert-org">AutoSifu</div>
-                <a
+                <!-- <a
                   href="https://www.linkedin.com/company/autosifu"
                   class="csip2-expert-lnk"
                   >View Profile</a
-                >
+                > -->
               </div>
             </div>
           </div>
@@ -4037,11 +4043,11 @@
               on SUMS compliance.
             </p>
             <div class="csip2-testimonial-author">
-              <div class="csip2-testimonial-avatar">RK</div>
+              <div class="csip2-testimonial-avatar">MB</div>
               <div>
-                <div class="csip2-testimonial-name">Rajesh Kumar</div>
+                <div class="csip2-testimonial-name">Monica B.</div>
                 <div class="csip2-testimonial-role">
-                  Sr. Engineer, Maruti Suzuki
+                  Škoda Auto Volkswagen India Private Limited
                 </div>
               </div>
             </div>
@@ -4059,11 +4065,11 @@
               worth the entire investment.
             </p>
             <div class="csip2-testimonial-author">
-              <div class="csip2-testimonial-avatar">PS</div>
+              <div class="csip2-testimonial-avatar">NT</div>
               <div>
-                <div class="csip2-testimonial-name">Priya Sharma</div>
+                <div class="csip2-testimonial-name">Naina T.</div>
                 <div class="csip2-testimonial-role">
-                  Compliance Lead, Tata Motors
+                  Mercedes-Benz R&D India Private Limited
                 </div>
               </div>
             </div>
@@ -4081,10 +4087,10 @@
               this certification.
             </p>
             <div class="csip2-testimonial-author">
-              <div class="csip2-testimonial-avatar">AV</div>
+              <div class="csip2-testimonial-avatar">NC</div>
               <div>
-                <div class="csip2-testimonial-name">Amit Verma</div>
-                <div class="csip2-testimonial-role">Tech Lead, Bosch India</div>
+                <div class="csip2-testimonial-name">Nilesh C.</div>
+                <div class="csip2-testimonial-role">Cummins India Limited</div>
               </div>
             </div>
           </div>
@@ -4131,17 +4137,23 @@
           OEMs &amp; Organisations Who Attended India's First SUMS Workshop
         </div>
         <div class="csip2-oem-row">
-          <span class="csip2-oem-chip">Maruti Suzuki</span>
-          <span class="csip2-oem-chip">Tata Motors</span>
-          <span class="csip2-oem-chip">Hyundai India</span>
           <span class="csip2-oem-chip">Mahindra</span>
+          <span class="csip2-oem-chip">Skoda / VW Group</span>
+          <span class="csip2-oem-chip">Renault India</span>
+          <span class="csip2-oem-chip">Tata Motors</span>
+          <span class="csip2-oem-chip">Maruti Suzuki</span>
+          <span class="csip2-oem-chip">Cummins India</span>
+          <span class="csip2-oem-chip">Stellantis</span>
+          <span class="csip2-oem-chip">Ad Safe</span>
+          <span class="csip2-oem-chip">Ashok Leyland</span>
+          <span class="csip2-oem-chip">Yarix (Var Group)</span>
           <span class="csip2-oem-chip">Honda Cars India</span>
-          <span class="csip2-oem-chip">Kia India</span>
-          <span class="csip2-oem-chip">Toyota Kirloskar</span>
-          <span class="csip2-oem-chip">Bosch India</span>
-          <span class="csip2-oem-chip">Continental</span>
-          <span class="csip2-oem-chip">Minda Industries</span>
-          <span class="csip2-oem-chip">+ More</span>
+          <span class="csip2-oem-chip">Mercedes - Benz</span>
+          <span class="csip2-oem-chip">Varroc Engineering</span>
+          <span class="csip2-oem-chip">Hyundai Motor India</span>
+          <span class="csip2-oem-chip">Veera Bus</span>
+          <span class="csip2-oem-chip">Rane Group</span>
+
         </div>
       </div>
     </div>
@@ -4342,14 +4354,14 @@
       // SCROLL PROGRESS BAR
       // ═══════════════════════════════════════════════
       window.addEventListener(
-        "scroll",
+        'scroll',
         function () {
           var ws = document.documentElement.scrollTop;
           var h =
             document.documentElement.scrollHeight -
             document.documentElement.clientHeight;
-          var pb = document.getElementById("csip2Progress");
-          if (pb) pb.style.width = (ws / h) * 100 + "%";
+          var pb = document.getElementById('csip2Progress');
+          if (pb) pb.style.width = (ws / h) * 100 + '%';
         },
         { passive: true },
       );
@@ -4358,33 +4370,33 @@
       // COUNTDOWN TIMER
       // ═══════════════════════════════════════════════
       (function () {
-        var target = new Date("2026-05-08T09:00:00+05:30").getTime();
-        var daysEl = document.getElementById("csip2Days");
-        var hrsEl = document.getElementById("csip2Hours");
-        var minsEl = document.getElementById("csip2Mins");
-        var secsEl = document.getElementById("csip2Secs");
-        var pill = document.getElementById("csip2DaysPill");
+        var target = new Date('2026-05-08T09:00:00+05:30').getTime();
+        var daysEl = document.getElementById('csip2Days');
+        var hrsEl = document.getElementById('csip2Hours');
+        var minsEl = document.getElementById('csip2Mins');
+        var secsEl = document.getElementById('csip2Secs');
+        var pill = document.getElementById('csip2DaysPill');
 
         function update() {
           var now = Date.now();
           var diff = target - now;
           if (diff <= 0) {
-            daysEl.textContent = "00";
-            hrsEl.textContent = "00";
-            minsEl.textContent = "00";
-            secsEl.textContent = "00";
-            if (pill) pill.textContent = "Programme Started!";
+            daysEl.textContent = '00';
+            hrsEl.textContent = '00';
+            minsEl.textContent = '00';
+            secsEl.textContent = '00';
+            if (pill) pill.textContent = 'Programme Started!';
             return;
           }
           var d = Math.floor(diff / 86400000);
           var h = Math.floor((diff % 86400000) / 3600000);
           var m = Math.floor((diff % 3600000) / 60000);
           var s = Math.floor((diff % 60000) / 1000);
-          daysEl.textContent = d < 10 ? "0" + d : d;
-          hrsEl.textContent = h < 10 ? "0" + h : h;
-          minsEl.textContent = m < 10 ? "0" + m : m;
-          secsEl.textContent = s < 10 ? "0" + s : s;
-          if (pill) pill.textContent = d + " days left!";
+          daysEl.textContent = d < 10 ? '0' + d : d;
+          hrsEl.textContent = h < 10 ? '0' + h : h;
+          minsEl.textContent = m < 10 ? '0' + m : m;
+          secsEl.textContent = s < 10 ? '0' + s : s;
+          if (pill) pill.textContent = d + ' days left!';
         }
         update();
         setInterval(update, 1000);
@@ -4394,18 +4406,18 @@
       // SCROLL REVEAL (IntersectionObserver)
       // ═══════════════════════════════════════════════
       (function () {
-        var reveals = document.querySelectorAll(".csip2-reveal");
+        var reveals = document.querySelectorAll('.csip2-reveal');
         if (!reveals.length) return;
         var observer = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (entry) {
               if (entry.isIntersecting) {
-                entry.target.classList.add("active");
+                entry.target.classList.add('active');
                 observer.unobserve(entry.target);
               }
             });
           },
-          { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
         );
         reveals.forEach(function (el) {
           observer.observe(el);
@@ -4416,20 +4428,20 @@
       // PARTICLE GENERATOR
       // ═══════════════════════════════════════════════
       (function () {
-        var container = document.getElementById("csip2Particles");
+        var container = document.getElementById('csip2Particles');
         if (!container) return;
-        var colors = ["#3b82f6", "#7c3aed", "#0891b2", "#22c55e", "#f97316"];
+        var colors = ['#3b82f6', '#7c3aed', '#0891b2', '#22c55e', '#f97316'];
         for (var i = 0; i < 20; i++) {
-          var p = document.createElement("div");
-          p.className = "csip2-particle";
-          p.style.left = Math.random() * 100 + "%";
-          p.style.top = 50 + Math.random() * 50 + "%";
-          p.style.width = 2 + Math.random() * 3 + "px";
+          var p = document.createElement('div');
+          p.className = 'csip2-particle';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.top = 50 + Math.random() * 50 + '%';
+          p.style.width = 2 + Math.random() * 3 + 'px';
           p.style.height = p.style.width;
           p.style.background =
             colors[Math.floor(Math.random() * colors.length)];
-          p.style.animationDuration = 5 + Math.random() * 8 + "s";
-          p.style.animationDelay = Math.random() * 6 + "s";
+          p.style.animationDuration = 5 + Math.random() * 8 + 's';
+          p.style.animationDelay = Math.random() * 6 + 's';
           container.appendChild(p);
         }
       })();
@@ -4438,19 +4450,19 @@
       // FLOATING CTA + BACK TO TOP VISIBILITY
       // ═══════════════════════════════════════════════
       (function () {
-        var floatCTA = document.getElementById("csip2FloatCTA");
-        var daysPill = document.getElementById("csip2DaysPill");
-        var backTop = document.getElementById("csip2BackToTop");
-        var heroEnd = document.querySelector(".csip2-hero");
+        var floatCTA = document.getElementById('csip2FloatCTA');
+        var daysPill = document.getElementById('csip2DaysPill');
+        var backTop = document.getElementById('csip2BackToTop');
+        var heroEnd = document.querySelector('.csip2-hero');
         window.addEventListener(
-          "scroll",
+          'scroll',
           function () {
             var scrolled =
               window.scrollY >
               (heroEnd ? heroEnd.offsetHeight + heroEnd.offsetTop : 400);
-            if (floatCTA) floatCTA.classList.toggle("visible", scrolled);
-            if (daysPill) daysPill.classList.toggle("visible", scrolled);
-            if (backTop) backTop.classList.toggle("visible", scrolled);
+            if (floatCTA) floatCTA.classList.toggle('visible', scrolled);
+            if (daysPill) daysPill.classList.toggle('visible', scrolled);
+            if (backTop) backTop.classList.toggle('visible', scrolled);
           },
           { passive: true },
         );
@@ -4461,48 +4473,63 @@
       // ═══════════════════════════════════════════════
       (function () {
         var proofs = [
-          { name: "Rajesh Kumar", company: "Maruti Suzuki", initials: "RK" },
-          { name: "Priya Sharma", company: "Tata Motors", initials: "PS" },
-          { name: "Amit Verma", company: "Bosch India", initials: "AV" },
-          { name: "Sneha Patel", company: "Hyundai India", initials: "SP" },
-          { name: "Vikram Singh", company: "Mahindra", initials: "VS" },
-          { name: "Deepa Nair", company: "Kia India", initials: "DN" },
-          { name: "Arjun Menon", company: "Continental", initials: "AM" },
-          { name: "Kavitha Rao", company: "Honda Cars India", initials: "KR" },
+          { name: 'Rajesh Kumar', company: 'Maruti Suzuki', initials: 'RK' },
+          { name: 'Priya Sharma', company: 'Tata Motors', initials: 'PS' },
+          { name: 'Amit Verma', company: 'Bosch India', initials: 'AV' },
+          { name: 'Sneha Patel', company: 'Hyundai India', initials: 'SP' },
+          { name: 'Vikram Singh', company: 'Mahindra', initials: 'VS' },
+          { name: 'Deepa Nair', company: 'Kia India', initials: 'DN' },
+          { name: 'Arjun Menon', company: 'Continental', initials: 'AM' },
+          { name: 'Kavitha Rao', company: 'Honda Cars India', initials: 'KR' },
         ];
+
         var times = [
-          "just now",
-          "2 minutes ago",
-          "5 minutes ago",
-          "8 minutes ago",
-          "12 minutes ago",
+          'just now',
+          '2 minutes ago',
+          '5 minutes ago',
+          '8 minutes ago',
+          '12 minutes ago',
         ];
-        var el = document.getElementById("csip2SocialProof");
-        var avatarEl = document.getElementById("csip2SPAvatar");
-        var textEl = document.getElementById("csip2SPText");
+
+        var el = document.getElementById('csip2SocialProof');
+        var avatarEl = document.getElementById('csip2SPAvatar');
+        var textEl = document.getElementById('csip2SPText');
+
         var idx = 0;
+
         function showProof() {
           var p = proofs[idx % proofs.length];
           var t = times[Math.floor(Math.random() * times.length)];
+
           avatarEl.textContent = p.initials;
+
           textEl.innerHTML =
-            "<strong>" +
+            '<strong>' +
             p.name +
-            "</strong> from " +
+            '</strong> from ' +
             p.company +
-            " just registered!";
+            ' just registered!';
+
           textEl.parentElement.querySelector(
-            ".csip2-social-proof-time",
+            '.csip2-social-proof-time',
           ).textContent = t;
-          el.classList.add("show");
+
+          el.classList.add('show');
+
+          // Notification visible for 3 seconds
           setTimeout(function () {
-            el.classList.remove("show");
-          }, 4000);
+            el.classList.remove('show');
+          }, 3000);
+
           idx++;
         }
+
+        // First notification after 6 seconds
         setTimeout(function () {
           showProof();
-          setInterval(showProof, 12000);
+
+          // New notification every 15 seconds
+          setInterval(showProof, 18000);
         }, 6000);
       })();
 
@@ -4513,34 +4540,34 @@
         var cur = 0;
         var months = [
           {
-            title: "May 2026",
-            sub: "Program Kick-off &rarr; Training Days 1&ndash;4",
-            hdrClass: "mc-nav-hdr-may",
+            title: 'May 2026',
+            sub: 'Program Kick-off &rarr; Training Days 1&ndash;4',
+            hdrClass: 'mc-nav-hdr-may',
           },
           {
-            title: "June 2026",
-            sub: "Exam Prep &amp; Final Competency Exam",
-            hdrClass: "mc-nav-hdr-jun",
+            title: 'June 2026',
+            sub: 'Exam Prep &amp; Final Competency Exam',
+            hdrClass: 'mc-nav-hdr-jun',
           },
         ];
         window.mcNav = function (dir) {
-          var views = document.querySelectorAll(".mc-month-view");
+          var views = document.querySelectorAll('.mc-month-view');
           views[cur].classList.remove(
-            "mc-active",
-            "mc-anim-left",
-            "mc-anim-right",
+            'mc-active',
+            'mc-anim-left',
+            'mc-anim-right',
           );
           cur = Math.max(0, Math.min(months.length - 1, cur + dir));
-          var hdr = document.getElementById("mc-nav-hdr");
-          hdr.className = "mc-nav-hdr " + months[cur].hdrClass;
-          document.getElementById("mc-title").innerHTML = months[cur].title;
-          document.getElementById("mc-sub").innerHTML = months[cur].sub;
+          var hdr = document.getElementById('mc-nav-hdr');
+          hdr.className = 'mc-nav-hdr ' + months[cur].hdrClass;
+          document.getElementById('mc-title').innerHTML = months[cur].title;
+          document.getElementById('mc-sub').innerHTML = months[cur].sub;
           views[cur].classList.add(
-            "mc-active",
-            dir > 0 ? "mc-anim-right" : "mc-anim-left",
+            'mc-active',
+            dir > 0 ? 'mc-anim-right' : 'mc-anim-left',
           );
-          document.getElementById("mc-prev").disabled = cur === 0;
-          document.getElementById("mc-next").disabled =
+          document.getElementById('mc-prev').disabled = cur === 0;
+          document.getElementById('mc-next').disabled =
             cur === months.length - 1;
         };
       })();
@@ -4550,21 +4577,21 @@
       // ═══════════════════════════════════════════════
       function csip2ToggleAgenda(hdr) {
         var item = hdr.parentElement;
-        var wasOpen = item.classList.contains("csip2-open");
-        document.querySelectorAll(".csip2-agenda-item").forEach(function (i) {
-          i.classList.remove("csip2-open");
-          var ico = i.querySelector(".csip2-agenda-ico");
+        var wasOpen = item.classList.contains('csip2-open');
+        document.querySelectorAll('.csip2-agenda-item').forEach(function (i) {
+          i.classList.remove('csip2-open');
+          var ico = i.querySelector('.csip2-agenda-ico');
           if (ico) {
-            ico.classList.remove("fa-chevron-up");
-            ico.classList.add("fa-chevron-down");
+            ico.classList.remove('fa-chevron-up');
+            ico.classList.add('fa-chevron-down');
           }
         });
         if (!wasOpen) {
-          item.classList.add("csip2-open");
-          var ico = item.querySelector(".csip2-agenda-ico");
+          item.classList.add('csip2-open');
+          var ico = item.querySelector('.csip2-agenda-ico');
           if (ico) {
-            ico.classList.remove("fa-chevron-down");
-            ico.classList.add("fa-chevron-up");
+            ico.classList.remove('fa-chevron-down');
+            ico.classList.add('fa-chevron-up');
           }
         }
       }
@@ -4572,21 +4599,21 @@
       // ═══════════════════════════════════════════════
       // MOBILE NAV
       // ═══════════════════════════════════════════════
-      var mt = document.querySelector(".sums-may-nav-mobile-toggle");
-      var nm = document.querySelector(".sums-may-nav-menu");
+      var mt = document.querySelector('.sums-may-nav-mobile-toggle');
+      var nm = document.querySelector('.sums-may-nav-menu');
       if (mt && nm) {
-        mt.addEventListener("click", function () {
-          nm.classList.toggle("active");
-          this.setAttribute("aria-expanded", nm.classList.contains("active"));
+        mt.addEventListener('click', function () {
+          nm.classList.toggle('active');
+          this.setAttribute('aria-expanded', nm.classList.contains('active'));
         });
       }
       document
-        .querySelectorAll(".sums-may-nav-dropdown > a")
+        .querySelectorAll('.sums-may-nav-dropdown > a')
         .forEach(function (l) {
-          l.addEventListener("click", function (e) {
+          l.addEventListener('click', function (e) {
             if (window.innerWidth <= 768) {
               e.preventDefault();
-              l.parentElement.classList.toggle("active");
+              l.parentElement.classList.toggle('active');
             }
           });
         });
@@ -4595,11 +4622,11 @@
       // SMOOTH SCROLL
       // ═══════════════════════════════════════════════
       document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-        a.addEventListener("click", function (e) {
-          var t = document.querySelector(this.getAttribute("href"));
+        a.addEventListener('click', function (e) {
+          var t = document.querySelector(this.getAttribute('href'));
           if (t) {
             e.preventDefault();
-            t.scrollIntoView({ behavior: "smooth", block: "start" });
+            t.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
       });
